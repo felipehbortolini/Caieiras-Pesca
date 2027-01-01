@@ -2,26 +2,29 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Linhas · Caieiras Pesca</title>
   <meta name="description" content="Linhas na Caieiras Pesca. Adicione ao carrinho e finalize seu pedido pelo WhatsApp.">
-  <meta name="theme-color" content="#32699f">
-  <link rel="icon" href="assets/logo/isotipo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20260622b">
+  <meta name="theme-color" content="#eec81d">
+  <link rel="icon" href="assets/marca/icone.png">
+  <link rel="apple-touch-icon" href="assets/marca/icone.png">
+  <link rel="preload" href="assets/fontes/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20270101">
 </head>
 <body data-page="categoria" data-categoria="linhas">
-  <section class="cat-hero">
-    <div class="container" id="cat-hero-head"></div>
-  </section>
-  <section class="section" style="padding-top:0">
-    <div class="container" id="category-content"></div>
-  </section>
-  <script src="js/icons.js?v=20260622b"></script>
-  <script src="js/data.js?v=20260622b"></script>
-  <script src="js/cart.js?v=20260622b"></script>
-  <script src="js/ui.js?v=20260622b"></script>
+  <main id="conteudo">
+    <section class="cat-top" id="cat-top"></section>
+    <section class="catalog"><div class="wrap" id="category-content"></div></section>
+    <section class="cats" aria-labelledby="cats-t">
+      <div class="wrap">
+        <h2 id="cats-t">Outras categorias</h2>
+        <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
+      </div>
+    </section>
+  </main>
+  <script src="js/icons.js?v=20270101"></script>
+  <script src="js/data.js?v=20270101"></script>
+  <script src="js/cart.js?v=20270101"></script>
+  <script src="js/ui.js?v=20270101"></script>
 </body>
 </html>

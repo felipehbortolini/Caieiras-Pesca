@@ -2,145 +2,109 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Caieiras Pesca · Equipamentos para quem vive a pesca</title>
-  <meta name="description" content="Loja de pesca da Grande Vitória/ES. Varas, molinetes, iscas, linhas, vestuário, facas, coolers e acessórios — selecionados por quem cresceu à beira d'água. Peça pelo WhatsApp.">
-  <meta name="theme-color" content="#32699f">
-
+  <meta name="description" content="Loja de pesca da Grande Vitória/ES. Varas, molinetes, iscas, linhas, vestuário, facas, coolers e acessórios, selecionados por quem cresceu à beira d'água. Peça pelo WhatsApp.">
+  <meta name="theme-color" content="#eec81d">
   <meta property="og:title" content="Caieiras Pesca · Equipamentos para quem vive a pesca">
   <meta property="og:description" content="Da vara ao molinete: o melhor da pesca esportiva com o carinho de filhos de pescador.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/logo/logo-vertical.png">
-
-  <link rel="icon" href="assets/logo/isotipo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="css/styles.css?v=20260622b">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/marca/icone.png">
+  <link rel="apple-touch-icon" href="assets/marca/icone.png">
+  <link rel="preload" href="assets/fontes/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/marca/isotipo.webp" as="image">
+  <link rel="stylesheet" href="css/styles.css?v=20270101">
 </head>
 <body data-page="home">
+  <main id="conteudo">
 
-  <!-- ======================= HERO ======================= -->
-  <section class="hero" id="topo">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-fade"></div>
-    <div class="hero-inner">
-      <div class="hero-content">
-        <span class="hero-badge">⚓ Loja de pesca · Grande Vitória / ES</span>
-        <h1>Sua próxima grande<br><span class="accent">fisgada</span> começa aqui.</h1>
-        <p>Da vara ao molinete, das iscas aos acessórios — reunimos o melhor da pesca esportiva com o carinho de quem cresceu à beira d'água.</p>
+    <section class="hero" id="topo">
+      <div class="hero-sea" aria-hidden="true"></div>
+      <!-- A cena inteira é medida em "em": mudar o font-size de .scene redimensiona tudo junto -->
+      <div class="scene" aria-hidden="true">
+        <img class="scene-boat" src="assets/marca/isotipo.webp" alt="" width="900" height="737">
+        <svg class="scene-line" viewBox="0 0 200 300" fill="none">
+          <path d="M104 4C60 6 40 30 40 76V196" stroke="#fff" stroke-width="1.6"/>
+          <g class="lure">
+            <path d="M40 196C54 206 56 232 40 254C24 232 26 206 40 196Z" fill="#d37f27"/>
+            <path d="M40 196C47 206 48 232 40 254Z" fill="#eec81d"/>
+            <circle cx="36" cy="211" r="3.4" fill="#0c1d2e"/>
+            <path d="M40 254V274C40 288 60 288 60 272L54 278" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <img class="scene-fish" src="assets/marca/robalo.svg" alt="" width="920" height="430">
       </div>
-    </div>
-  </section>
+      <div class="wrap hero-text">
+        <h1>Sua próxima grande fisgada começa aqui.</h1>
+        <p>Da vara ao molinete, das iscas aos acessórios: o melhor da pesca esportiva com o carinho de quem cresceu à beira d'água.</p>
+      </div>
+    </section>
 
-  <!-- ======================= SOBRE / CONFIANÇA ======================= -->
-  <section class="section trust" id="sobre">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Quem somos</span>
-        <h2>Uma loja que nasceu na beira d'água</h2>
-        <p>A Caieiras Pesca foi criada por filhos de pescador. Mais do que vender equipamentos, a gente divulga e vive a pesca — e quer que cada cliente sinta esse pertencimento.</p>
+    <section class="cats" aria-labelledby="cats-t">
+      <div class="wrap">
+        <h2 id="cats-t">Explore por categoria</h2>
+        <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
       </div>
-      <div class="trust-grid">
-        <div class="trust-item reveal" data-delay="0">
-          <span class="ti-icon" data-i="shield"></span>
-          <div><h4>Curadoria de quem entende</h4><p>Equipamentos testados por quem pesca de verdade, sem enrolação.</p></div>
-        </div>
-        <div class="trust-item reveal" data-delay="1">
-          <span class="ti-icon" data-i="whatsapp"></span>
-          <div><h4>Atendimento direto</h4><p>Tire dúvidas e finalize seu pedido pelo WhatsApp, de pescador pra pescador.</p></div>
-        </div>
-        <div class="trust-item reveal" data-delay="2">
-          <span class="ti-icon" data-i="truck"></span>
-          <div><h4>Retirada ou entrega</h4><p>Combine a retirada na loja ou o envio dos seus produtos com a gente.</p></div>
-        </div>
-        <div class="trust-item reveal" data-delay="3">
-          <span class="ti-icon" data-i="heart"></span>
-          <div><h4>Paixão pela pesca</h4><p>A gente não só vende: a gente vive cada amanhecer no mar.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ======================= PRODUTOS POR CATEGORIA ======================= -->
-  <section class="section" id="produtos">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Catálogo</span>
-        <h2>Explore por categoria</h2>
-        <p>Navegue pelos nossos produtos, monte seu carrinho e finalize a compra pelo WhatsApp. Seu carrinho fica salvo mesmo se você trocar de página.</p>
-      </div>
-      <div id="home-categories"></div>
-    </div>
-  </section>
+    <section class="offers" id="ofertas" hidden></section>
 
-  <!-- ======================= DEPOIMENTOS ======================= -->
-  <section class="section testimonials" id="depoimentos">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Relatos</span>
+    <section class="catalog" id="produtos" aria-label="Catálogo">
+      <div class="wrap" id="home-categories"></div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <h2>Uma loja que nasceu na beira d'água</h2>
+          <p class="lead">A Caieiras Pesca foi criada por filhos de pescador. Mais do que vender equipamentos, a gente divulga e vive a pesca, e quer que cada cliente sinta esse pertencimento.</p>
+          <dl>
+            <div><dt>Curadoria de quem entende</dt><dd>Equipamentos testados por quem pesca de verdade, sem enrolação.</dd></div>
+            <div><dt>Atendimento direto</dt><dd>Tire dúvidas e finalize seu pedido pelo WhatsApp, de pescador pra pescador.</dd></div>
+            <div><dt>Retirada ou entrega</dt><dd>Combine a retirada na loja ou o envio dos seus produtos com a gente.</dd></div>
+            <div><dt>Paixão pela pesca</dt><dd>A gente não só vende: a gente vive cada amanhecer no mar.</dd></div>
+          </dl>
+        </div>
+        <img class="about-photo" src="assets/marca/molinete-no-pier.webp" alt="Molinete prateado apoiado no píer, com o mar ao fundo" width="960" height="1280" loading="lazy">
+      </div>
+    </section>
+
+    <section class="voices" id="depoimentos">
+      <div class="wrap">
         <h2>O que dizem nossos pescadores</h2>
-        <p>Histórias de quem já levou a Caieiras Pesca pra dentro do barco.</p>
-      </div>
-      <div class="testi-grid">
-        <figure class="testi-card reveal" data-delay="0">
-          <div class="testi-stars" data-stars="5"></div>
-          <blockquote>"Comprei meu molinete e tirei dúvida no WhatsApp na hora. Atendimento de quem realmente pesca. Voltarei com certeza!"</blockquote>
-          <figcaption class="testi-author"><span class="ta-ava">R</span><div><strong>Rafael Andrade</strong><span>Pesca embarcada</span></div></figcaption>
-        </figure>
-        <figure class="testi-card reveal" data-delay="1">
-          <div class="testi-stars" data-stars="5"></div>
-          <blockquote>"A vara Albatroz superou a expectativa. Preço justo e o pessoal entende do assunto. Recomendo de olhos fechados."</blockquote>
-          <figcaption class="testi-author"><span class="ta-ava">J</span><div><strong>Juliana Pires</strong><span>Pesqueiro & lago</span></div></figcaption>
-        </figure>
-        <figure class="testi-card reveal" data-delay="2">
-          <div class="testi-stars" data-stars="5"></div>
-          <blockquote>"Fechei o pedido pelo site em minutos e combinei a retirada na loja. Prático e sem complicação. Top demais!"</blockquote>
-          <figcaption class="testi-author"><span class="ta-ava">M</span><div><strong>Marcos Vinícius</strong><span>Pesca de praia</span></div></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= MAPA ======================= -->
-  <section class="section map-section" id="mapa">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Onde estamos</span>
-        <h2>Venha tomar um café e falar de pesca</h2>
-        <p>Passe na loja para ver os produtos de pertinho ou chame a gente no WhatsApp.</p>
-      </div>
-      <div class="map-wrap reveal">
-        <div class="map-info">
-          <h3>Caieiras Pesca</h3>
-          <div class="mi-row"><span class="mi-ic" data-i="mapPin"></span><div><strong>Endereço</strong><span>Rua Felicidade Correa dos Santos, 910<br>São Pedro · Vitória — ES</span></div></div>
-          <div class="mi-row"><span class="mi-ic" data-i="phone"></span><div><strong>WhatsApp</strong><span>(27) 99620-9785</span></div></div>
-          <div class="mi-row"><span class="mi-ic" data-i="clock"></span><div><strong>Horário</strong><span>Seg a Sáb · 08h às 19h<br>Domingo · até 17h</span></div></div>
-          <a class="btn btn-accent" id="maps-link" href="#" target="_blank" rel="noopener">Como chegar</a>
+        <div class="voices-grid">
+          <figure>
+            <blockquote>Comprei meu molinete e tirei dúvida no WhatsApp na hora. Atendimento de quem realmente pesca. Voltarei com certeza!</blockquote>
+            <figcaption><strong>Rafael Andrade</strong> Pesca embarcada</figcaption>
+          </figure>
+          <figure>
+            <blockquote>A vara Albatroz superou a expectativa. Preço justo e o pessoal entende do assunto. Recomendo de olhos fechados.</blockquote>
+            <figcaption><strong>Juliana Pires</strong> Pesqueiro e lago</figcaption>
+          </figure>
+          <figure>
+            <blockquote>Fechei o pedido pelo site em minutos e combinei a retirada na loja. Prático e sem complicação. Top demais!</blockquote>
+            <figcaption><strong>Marcos Vinícius</strong> Pesca de praia</figcaption>
+          </figure>
         </div>
-        <div id="map"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="js/icons.js?v=20260622b"></script>
-  <script src="js/data.js?v=20260622b"></script>
-  <script src="js/cart.js?v=20260622b"></script>
-  <script src="js/ui.js?v=20260622b"></script>
-  <script>
-    // ícones decorativos + estrelas + link do mapa (após o ICON estar disponível)
-    document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll("[data-i]").forEach(function (el) { el.innerHTML = ICON(el.getAttribute("data-i")); });
-      document.querySelectorAll("[data-stars]").forEach(function (el) {
-        var n = +el.getAttribute("data-stars"); el.innerHTML = Array.from({ length: n }, function () { return ICON("star"); }).join("");
-      });
-      var ml = document.getElementById("maps-link");
-      if (ml) ml.href = "https://www.google.com/maps/search/?api=1&query=Rua%20Felicidade%20Correia%20dos%20Santos%2C%20910%2C%20S%C3%A3o%20Pedro%2C%20Vit%C3%B3ria%20-%20ES";
-    });
-  </script>
+    <section class="place" id="mapa">
+      <div class="place-info">
+        <h2>Venha tomar um café e falar de pesca</h2>
+        <address>Rua Felicidade Correa dos Santos, 910<br>São Pedro, Vitória/ES</address>
+        <p>Segunda a sábado, das 8h às 19h<br>Domingo, até as 17h</p>
+        <p><a href="https://wa.me/5527996209785" target="_blank" rel="noopener">(27) 99620-9785</a></p>
+        <a class="btn btn-yellow" href="https://www.google.com/maps/search/?api=1&query=Rua%20Felicidade%20Correia%20dos%20Santos%2C%20910%2C%20S%C3%A3o%20Pedro%2C%20Vit%C3%B3ria%20-%20ES" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+      <div id="map" role="region" aria-label="Mapa da loja"></div>
+    </section>
+  </main>
+
+  <script src="js/icons.js?v=20270101"></script>
+  <script src="js/data.js?v=20270101"></script>
+  <script src="js/cart.js?v=20270101"></script>
+  <script src="js/ui.js?v=20270101"></script>
 </body>
 </html>

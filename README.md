@@ -1,56 +1,53 @@
-# 🎣 Caieiras Pesca
+# Caieiras Pesca
 
-Site-catálogo da **Caieiras Pesca** — loja de pesca da Grande Vitória/ES, feita por filhos de pescador. Site estático (HTML + CSS + JavaScript puro), pronto para publicação no **GitHub Pages**, com carrinho persistente e finalização de pedido pelo **WhatsApp**.
+Site-catálogo da Caieiras Pesca, loja de pesca da Grande Vitória/ES. HTML, CSS e JavaScript puro, sem etapa de compilação, com carrinho persistente e pedido finalizado pelo WhatsApp.
 
-## ✨ Recursos
+## Identidade visual
 
-- **Hero animado** com céu ao pôr do sol, mar e o pescador da logo; o brilho do sol acompanha o mouse.
-- **Catálogo por categorias** (carrosséis na home + página única por categoria).
-- **Carrinho de compras** persistente em `localStorage` — não se perde ao trocar de página ou aba.
-- **Botão flutuante** do carrinho + menu lateral (drawer).
-- **Checkout via WhatsApp**: pede o nome do cliente e abre o WhatsApp com o pedido formatado.
-- **Busca**, **depoimentos** e **mapa** (Leaflet) de como chegar.
-- Identidade visual da marca (azul `#32699f`, laranja `#d37f27`, amarelo `#eec81d`, marrom `#503715`). Sem glow/neon nos componentes.
+O site desce como a linha do pescador: céu amarelo, mar azul, fundo escuro.
 
-## 🗂️ Estrutura
+- Cores (dos logos): azul `#32699f`, laranja `#d37f27`, amarelo `#eec81d`, marrom `#503715`, mais os azuis de apoio em `css/styles.css`.
+- Letras: Londrina Solid (títulos) e Instrument Sans (texto), servidas do próprio site em `assets/fontes/`.
+- `assets/marca/robalo.svg`: ilustração do robalo usada na abertura e nas categorias.
+
+## Estrutura
 
 ```
-index.html              Página inicial (hero, categorias, depoimentos, mapa)
-<categoria>.html        Uma página por categoria (geradas automaticamente)
-css/styles.css          Design system completo
-js/icons.js             Ícones SVG inline
-js/data.js              Catálogo (GERADO — não editar à mão)
-js/cart.js              Carrinho + checkout WhatsApp
-js/ui.js                Header, footer, carrosséis, hero e interações
-assets/logo/            Logos da marca
-assets/produtos/        Imagens dos produtos
-gerar_dados.py          Gera js/data.js, copia imagens e cria as páginas
-Catalogo_Produtos.xlsx  Fonte de dados dos produtos
+index.html              Página inicial
+<categoria>.html        Uma página por categoria (GERADAS, não editar à mão)
+css/styles.css          Estilos
+js/data.js              Catálogo (GERADO, não editar à mão)
+js/cart.js              Carrinho e mensagem do WhatsApp
+js/ui.js                Topo, rodapé, catálogo, busca, pop-up e mapa
+js/icons.js             Ícones SVG
+assets/marca/           Logos reduzidos para a web e ilustrações
+assets/produtos/        Fotos dos produtos
+vendor/leaflet/         Biblioteca do mapa
+Logo/, imagens/         Originais (não são publicados)
+gerar_dados.py          Gera js/data.js, copia fotos e cria as páginas de categoria
+Catalogo_Produtos.xlsx  Fonte dos produtos
+amplify.yml             Publicação no AWS Amplify
 ```
 
-## 🔄 Atualizar o catálogo
+## Atualizar o catálogo
 
-1. Edite **`Catalogo_Produtos.xlsx`** (colunas: `CATEGORIA | PRODUTO | DESCRIÇÃO | VALOR | PASTA_IMAGENS | TAG | PRECO_PROMO`).
-   - `PASTA_IMAGENS`: pasta com as fotos do produto (pode ter várias — viram um carrossel/galeria).
-   - `TAG`: `Em estoque` (padrão), `Promoção` ou `Indisponível`.
-     - **Em estoque** → selo verde. **Indisponível** → card esmaecido, sem botão de compra; o pop-up oferece "Consultar no WhatsApp". **Promoção** → selo laranja animado.
-   - `PRECO_PROMO`: preço promocional (só vale se menor que `VALOR`). Aparece riscando o preço cheio, com selo `−%`, e é o valor cobrado no carrinho/WhatsApp. Produtos com promoção entram na seção **Ofertas** da home.
-2. Rode o gerador:
+1. Edite `Catalogo_Produtos.xlsx` (`CATEGORIA | PRODUTO | DESCRIÇÃO | VALOR | PASTA_IMAGENS | TAG | PRECO_PROMO`).
+   - `TAG`: `Em estoque` (padrão), `Promoção` ou `Indisponível`. Indisponível fica em cinza, sem compra, com "Consultar no WhatsApp".
+   - `PRECO_PROMO`: só vale se for menor que `VALOR`. O produto ganha destaque na faixa laranja da página inicial.
+2. Rode `python gerar_dados.py`.
+3. Faça commit e push.
 
-   ```bash
-   python gerar_dados.py
-   ```
+Ao mudar CSS ou JS, troque o `?v=` em `index.html` e o `ASSET_VER` em `gerar_dados.py` para o navegador baixar a versão nova.
 
-   Ele recria `js/data.js`, copia as imagens para `assets/produtos/` e regenera as páginas de categoria.
-3. Faça commit e push — o site atualiza no GitHub Pages.
+## Dados da loja
 
-## ✅ Itens para revisar
+- Coordenadas e redes sociais: objeto `STORE` em `js/ui.js`. Instagram e Facebook só aparecem no rodapé quando o link estiver preenchido.
+- Endereço e horário: seção `#mapa` em `index.html` (endereço também em `STORE`).
+- WhatsApp: `WHATSAPP_PHONE` em `js/cart.js`, `STORE.phoneRaw` em `js/ui.js` e seção `#mapa` em `index.html`.
+- Depoimentos: seção `#depoimentos` em `index.html`. Os atuais são textos de exemplo; troque por relatos reais antes de publicar.
 
-- **Endereço e coordenadas da loja**: ajuste em `js/ui.js` (objeto `STORE`: `addressDetail`, `lat`, `lng`) e no bloco do mapa em `index.html`.
-- **Redes sociais**: troque os `href="#"` de Instagram/Facebook no rodapé (`js/ui.js`).
-- **Número do WhatsApp**: `5527996209785` (em `js/cart.js` → `WHATSAPP_PHONE`).
-- **Depoimentos**: textos de exemplo em `index.html` (seção `#depoimentos`).
+## Publicação (AWS Amplify)
 
-## 🚀 Publicação (GitHub Pages)
-
-O repositório já contém `.nojekyll`. Em **Settings → Pages**, selecione a branch `main` e a pasta `/ (root)`. O site fica disponível em poucos minutos.
+1. No Amplify, crie um app a partir deste repositório e escolha a branch `main`.
+2. O Amplify lê o `amplify.yml`, que publica só os arquivos do site. Não há servidor nem variáveis de ambiente.
+3. Cada push na branch publica de novo.

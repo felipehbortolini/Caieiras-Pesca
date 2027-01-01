@@ -80,14 +80,12 @@
     open() {
       document.getElementById("cart-drawer")?.classList.add("open");
       document.getElementById("scrim")?.classList.add("show");
-      document.body.style.overflow = "hidden";
+      window.syncLock?.();
+      document.querySelector("#cart-drawer [data-cart-close]")?.focus({ preventScroll: true });
     },
     close() {
       document.getElementById("cart-drawer")?.classList.remove("open");
-      if (!document.querySelector(".mobile-sheet.open")) {
-        document.getElementById("scrim")?.classList.remove("show");
-        document.body.style.overflow = "";
-      }
+      window.syncLock?.();
     },
     toggle() {
       const d = document.getElementById("cart-drawer");
@@ -95,7 +93,7 @@
     },
 
     bumpFab() {
-      const fab = document.querySelector(".cart-fab");
+      const fab = document.querySelector(".cart-bar");
       if (!fab) return;
       fab.classList.remove("bump");
       void fab.offsetWidth;
@@ -105,7 +103,7 @@
     toast(msg) {
       const t = document.getElementById("toast");
       if (!t) return;
-      t.innerHTML = ICON("check") + "<span>" + msg + "</span>";
+      t.innerHTML = ICON("check") + "<span>" + esc(msg) + "</span>";
       t.classList.add("show");
       clearTimeout(this._tt);
       this._tt = setTimeout(() => t.classList.remove("show"), 2600);
@@ -118,6 +116,9 @@
         el.textContent = count;
         el.classList.toggle("show", count > 0);
       });
+      document.body.classList.toggle("has-cart", count > 0);
+      const bar = document.getElementById("cart-bar-text");
+      if (bar) bar.innerHTML = `<span>Ver carrinho (${count})</span><span>${brl(this.total())}</span>`;
       const obsEl = document.getElementById("cart-obs");
       if (obsEl && document.activeElement !== obsEl) obsEl.value = obs;
       const body = document.getElementById("cart-body");
@@ -125,10 +126,9 @@
       if (!body) return;
 
       if (!items.length) {
-        body.innerHTML = `<div class="cart-empty">${ICON("bag")}
-          <div><strong>Seu carrinho está vazio</strong><br>
-          <span class="text-muted">Adicione produtos para começar o pedido.</span></div>
-          <button class="btn btn-outline" data-cart-close>Explorar produtos</button></div>`;
+        body.innerHTML = `<div class="cart-empty"><strong>Seu carrinho está vazio</strong>
+          <p>Adicione produtos para começar o pedido.</p>
+          <button class="btn btn-night" data-cart-close>Explorar produtos</button></div>`;
         if (foot) foot.style.display = "none";
         return;
       }
@@ -141,7 +141,7 @@
           return `<div class="cart-item" data-id="${p.id}">
             <img src="${img}" alt="${esc(p.nome)}" loading="lazy">
             <div class="ci-info">
-              <h4>${esc(p.nome)}</h4>
+              <h3>${esc(p.nome)}</h3>
               <div class="ci-unit">${brl(priceOf(p))} / un.${p.precoPromo ? ` <s>${brl(p.valor)}</s>` : ""}</div>
               <div class="ci-bottom">
                 <div class="qty">
@@ -151,7 +151,7 @@
                 </div>
                 <div class="ci-line">${brl(priceOf(p) * it.qty)}</div>
               </div>
-              <button class="ci-remove" data-act="remove">${ICON("trash")} Remover</button>
+              <button class="ci-remove" data-act="remove">Remover</button>
             </div>
           </div>`;
         })
@@ -174,7 +174,7 @@
             .map((it) => {
               const p = byId[it.id];
               return `<div class="ms-row"><span>${it.qty}× ${esc(p.nome)}</span><span>${brl(
-                p.valor * it.qty
+                priceOf(p) * it.qty
               )}</span></div>`;
             })
             .join("") +
@@ -185,12 +185,12 @@
       const err = document.getElementById("checkout-error");
       if (err) err.textContent = "";
       document.getElementById("checkout-modal")?.classList.add("open");
-      document.body.style.overflow = "hidden";
+      window.syncLock?.();
       setTimeout(() => document.getElementById("checkout-name")?.focus(), 250);
     },
     closeCheckout() {
       document.getElementById("checkout-modal")?.classList.remove("open");
-      if (!document.querySelector(".cart-drawer.open")) document.body.style.overflow = "";
+      window.syncLock?.();
     },
     confirmCheckout() {
       const input = document.getElementById("checkout-name");

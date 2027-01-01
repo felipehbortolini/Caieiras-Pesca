@@ -121,33 +121,40 @@ CATEGORY_TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{nome} · Caieiras Pesca</title>
   <meta name="description" content="{nome} na Caieiras Pesca. Adicione ao carrinho e finalize seu pedido pelo WhatsApp.">
-  <meta name="theme-color" content="#32699f">
-  <link rel="icon" href="assets/logo/isotipo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0a2238">
+  <link rel="icon" href="assets/marca/icone.png">
+  <link rel="apple-touch-icon" href="assets/marca/icone.png">
+  <link rel="preload" href="assets/fontes/londrina-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v={ver}">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="categoria" data-categoria="{slug}">
-  <section class="cat-hero">
-    <div class="container" id="cat-hero-head"></div>
-  </section>
-  <section class="section" style="padding-top:0">
-    <div class="container" id="category-content"></div>
-  </section>
+  <canvas id="cena" aria-hidden="true"></canvas>
+  <main id="conteudo">
+    <section class="cat-top" id="cat-top"></section>
+    <section class="catalog"><div class="wrap" id="category-content"></div></section>
+    <section class="cats" aria-labelledby="cats-t">
+      <div class="wrap">
+        <h2 id="cats-t" data-split>Outras categorias</h2>
+        <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
+      </div>
+    </section>
+  </main>
   <script src="js/icons.js?v={ver}"></script>
   <script src="js/data.js?v={ver}"></script>
   <script src="js/cart.js?v={ver}"></script>
   <script src="js/ui.js?v={ver}"></script>
+  <script src="js/cena.js?v={ver}"></script>
+  <script src="js/efeitos.js?v={ver}"></script>
 </body>
 </html>
 """
 
 # Bump a cada deploy para forçar o navegador a baixar CSS/JS novos (anti-cache)
-ASSET_VER = "20260622b"
+ASSET_VER = "20270102"
 
 
 def write_category_pages(categorias: list[dict]) -> None:

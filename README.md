@@ -4,11 +4,13 @@ Site-catálogo da Caieiras Pesca, loja de pesca da Grande Vitória/ES. HTML, CSS
 
 ## Identidade visual
 
-O site desce como a linha do pescador: céu amarelo, mar azul, fundo escuro.
+O site inteiro acontece dentro d'água: a foto da garça abre a página com a água em movimento e, ao rolar, a câmera afunda. Dali em diante o fundo é uma cena 3D (WebGL2, sem bibliotecas) com peixe, raios de luz e partículas.
 
+- `js/cena.js`: cena 3D. Baixa a resolução sozinha se o aparelho não acompanhar. Sem WebGL2, fica a foto; com "reduzir movimento" ativado, a animação é contida.
+- `js/efeitos.js`: títulos letra a letra, montagem das seções ao rolar, skeleton loading e inclinação dos cards.
+- `assets/cena/`: foto, texturas e modelos 3D. O peixe é o BarramundiFish, dos exemplos glTF da Khronos (CC0).
 - Cores (dos logos): azul `#32699f`, laranja `#d37f27`, amarelo `#eec81d`, marrom `#503715`, mais os azuis de apoio em `css/styles.css`.
 - Letras: Londrina Solid (títulos) e Instrument Sans (texto), servidas do próprio site em `assets/fontes/`.
-- `assets/marca/robalo.svg`: ilustração do robalo usada na abertura e nas categorias.
 
 ## Estrutura
 
@@ -20,7 +22,11 @@ js/data.js              Catálogo (GERADO, não editar à mão)
 js/cart.js              Carrinho e mensagem do WhatsApp
 js/ui.js                Topo, rodapé, catálogo, busca, pop-up e mapa
 js/icons.js             Ícones SVG
-assets/marca/           Logos reduzidos para a web e ilustrações
+js/cena.js              Cena 3D do fundo
+js/efeitos.js           Animações e skeleton loading
+assets/cena/            Foto, texturas e modelos da cena 3D
+404.html                Página não encontrada
+assets/marca/           Logos reduzidos para a web, foto e mapa de apoio
 assets/produtos/        Fotos dos produtos
 vendor/leaflet/         Biblioteca do mapa
 Logo/, imagens/         Originais (não são publicados)
@@ -33,7 +39,7 @@ amplify.yml             Publicação no AWS Amplify
 
 1. Edite `Catalogo_Produtos.xlsx` (`CATEGORIA | PRODUTO | DESCRIÇÃO | VALOR | PASTA_IMAGENS | TAG | PRECO_PROMO`).
    - `TAG`: `Em estoque` (padrão), `Promoção` ou `Indisponível`. Indisponível fica em cinza, sem compra, com "Consultar no WhatsApp".
-   - `PRECO_PROMO`: só vale se for menor que `VALOR`. O produto ganha destaque na faixa laranja da página inicial.
+   - `PRECO_PROMO`: só vale se for menor que `VALOR`. O produto ganha destaque na seção de ofertas da página inicial.
 2. Rode `python gerar_dados.py`.
 3. Faça commit e push.
 

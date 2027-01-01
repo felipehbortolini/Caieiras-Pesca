@@ -124,19 +124,21 @@ CATEGORY_TEMPLATE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{nome} · Caieiras Pesca</title>
   <meta name="description" content="{nome} na Caieiras Pesca. Adicione ao carrinho e finalize seu pedido pelo WhatsApp.">
-  <meta name="theme-color" content="#eec81d">
+  <meta name="theme-color" content="#0a2238">
   <link rel="icon" href="assets/marca/icone.png">
   <link rel="apple-touch-icon" href="assets/marca/icone.png">
-  <link rel="preload" href="assets/fontes/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/londrina-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v={ver}">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="categoria" data-categoria="{slug}">
+  <canvas id="cena" aria-hidden="true"></canvas>
   <main id="conteudo">
     <section class="cat-top" id="cat-top"></section>
     <section class="catalog"><div class="wrap" id="category-content"></div></section>
     <section class="cats" aria-labelledby="cats-t">
       <div class="wrap">
-        <h2 id="cats-t">Outras categorias</h2>
+        <h2 id="cats-t" data-split>Outras categorias</h2>
         <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
       </div>
     </section>
@@ -145,12 +147,14 @@ CATEGORY_TEMPLATE = """<!DOCTYPE html>
   <script src="js/data.js?v={ver}"></script>
   <script src="js/cart.js?v={ver}"></script>
   <script src="js/ui.js?v={ver}"></script>
+  <script src="js/cena.js?v={ver}"></script>
+  <script src="js/efeitos.js?v={ver}"></script>
 </body>
 </html>
 """
 
 # Bump a cada deploy para forçar o navegador a baixar CSS/JS novos (anti-cache)
-ASSET_VER = "20270101"
+ASSET_VER = "20270102"
 
 
 def write_category_pages(categorias: list[dict]) -> None:

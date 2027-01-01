@@ -72,7 +72,13 @@
     inc(id) { const it = items.find((i) => i.id === id); this.setQty(id, (it ? it.qty : 0) + 1); },
     dec(id) { const it = items.find((i) => i.id === id); if (it) this.setQty(id, it.qty - 1); },
     remove(id) { items = items.filter((it) => it.id !== id); persist(); this.render(); },
-    clear() { items = []; persist(); this.render(); },
+    clear() {
+      const before = items;
+      items = [];
+      persist();
+      this.render();
+      this.toast("Carrinho limpo", () => { items = before; persist(); this.render(); });
+    },
     setObs(v) { obs = v; localStorage.setItem(OBS_KEY, obs); },
     getObs() { return obs; },
 
@@ -100,13 +106,19 @@
       fab.classList.add("bump");
     },
 
-    toast(msg) {
+    toast(msg, undo) {
       const t = document.getElementById("toast");
       if (!t) return;
       t.innerHTML = ICON("check") + "<span>" + esc(msg) + "</span>";
+      if (undo) {
+        const b = document.createElement("button");
+        b.textContent = "Desfazer";
+        b.onclick = () => { undo(); t.classList.remove("show"); };
+        t.appendChild(b);
+      }
       t.classList.add("show");
       clearTimeout(this._tt);
-      this._tt = setTimeout(() => t.classList.remove("show"), 2600);
+      this._tt = setTimeout(() => t.classList.remove("show"), undo ? 6000 : 2600);
     },
 
     /* ---------- Render ---------- */
@@ -202,7 +214,11 @@
         return;
       }
       if (!items.length) return;
-      window.open(this.whatsappURL(name), "_blank");
+      const a = document.createElement("a");
+      a.href = this.whatsappURL(name);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.click();
       this.closeCheckout();
       this.close();
     },

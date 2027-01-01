@@ -21,7 +21,7 @@
     lat: -20.2801272,
     lng: -40.3344564,
     // Preencha com o link completo do perfil; vazio = não aparece no rodapé
-    instagram: "",
+    instagram: "https://www.instagram.com/caieiraspesca/",
     facebook: "",
   };
   const WHATS = `https://wa.me/${STORE.phoneRaw}`;
@@ -61,7 +61,7 @@
     el.innerHTML = `
       <div class="wrap top-in">
         <a class="top-logo" href="index.html" aria-label="Caieiras Pesca, página inicial">
-          <img src="assets/marca/logo-horizontal-preto.webp" alt="" width="640" height="179">
+          <img src="assets/marca/logo-horizontal-branco.webp" alt="" width="640" height="171">
         </a>
         <nav class="top-links" aria-label="Principal">
           <a href="index.html#produtos">Produtos</a>
@@ -209,9 +209,10 @@
       : p.precoPromo
         ? `<span class="card-tag">${off(p)}% off</span>`
         : p.tag === "promocao" ? `<span class="card-tag">Promoção</span>` : "";
-    return `<article class="card${isOut(p) ? " is-out" : ""}" id="${p.id}">
+    return `<article class="card sk${isOut(p) ? " is-out" : ""}" id="${p.id}">
       <div class="card-pic">
         ${photos(p).map((src, i) => `<img${i ? "" : ' class="active"'} src="${esc(src)}" alt="" loading="lazy">`).join("")}
+        <span class="luz"></span>
         ${tag}
       </div>
       <div class="card-body">
@@ -223,6 +224,26 @@
     </article>`;
   }
 
+  function renderDeck() {
+    const host = $("#deck");
+    if (!host) return;
+    const cheias = DATA.categorias.filter((c) => byCat(c.slug).length);
+    const vazias = DATA.categorias.filter((c) => !byCat(c.slug).length);
+    host.innerHTML = cheias.map((c) => {
+      const ps = byCat(c.slug), fotos = ps.map((p) => photos(p)[0]);
+      const par = fotos.find((f) => f !== fotos[0]);
+      return `<a class="panel" href="${c.slug}.html">
+        <span class="panel-pic"><img src="${esc(fotos[0])}" alt="" loading="lazy"><span class="luz"></span></span>
+        ${par ? `<span class="panel-pic b"><img src="${esc(par)}" alt="" loading="lazy"></span>` : ""}
+        <strong>${esc(c.nome)}</strong>
+        <small>${plural(ps.length, "produto", "produtos")}</small>
+      </a>`;
+    }).join("") + (vazias.length ? `<div class="panel panel-soon">
+      <small>Em breve no site. Pergunte o que já tem na loja.</small>
+      ${vazias.map((c) => `<a href="${c.slug}.html">${esc(c.nome)}</a>`).join("")}
+    </div>` : "");
+  }
+
   function renderHome() {
     const host = $("#home-categories");
     if (!host) return;
@@ -231,14 +252,14 @@
     const offers = $("#ofertas");
     offers.hidden = !promos.length;
     offers.innerHTML = promos
-      .map((p) => `<article class="offer">
-        <button class="offer-pic" data-open="${p.id}" aria-label="Ver ${esc(p.nome)}"><img src="${esc(photos(p)[0])}" alt="" loading="lazy"></button>
+      .map((p) => `<article class="offer wrap">
+        <button class="offer-pic" data-open="${p.id}" aria-label="Ver ${esc(p.nome)}"><img src="${esc(photos(p)[0])}" alt="" loading="lazy"><span class="luz"></span></button>
         <div class="offer-copy">
-          <span class="offer-off">Oferta: ${off(p)}% de desconto</span>
-          <h2>${esc(p.nome)}</h2>
-          <p>${esc(p.descricao)}</p>
-          <div class="offer-price">${priceHTML(p)}</div>
-          <button class="btn btn-night" data-add="${p.id}">Adicionar ao carrinho</button>
+          <span class="offer-off" data-m>Oferta: ${off(p)}% de desconto</span>
+          <h2 data-split>${esc(p.nome)}</h2>
+          <p data-m>${esc(p.descricao)}</p>
+          <div class="offer-price" data-m>${priceHTML(p)}</div>
+          <button class="btn btn-yellow" data-m data-add="${p.id}">Adicionar ao carrinho</button>
         </div>
       </article>`)
       .join("");
@@ -248,9 +269,9 @@
       .filter((x) => x.prods.length)
       .map(({ c, prods }) => `<section class="shelf" aria-label="${esc(c.nome)}">
         <div class="shelf-head">
-          <h2>${esc(c.nome)}</h2>
-          <p>${CAT_DESC[c.slug] || ""}</p>
-          <a href="${c.slug}.html">Ver categoria</a>
+          <h2 data-split>${esc(c.nome)}</h2>
+          <p data-m>${CAT_DESC[c.slug] || ""}</p>
+          <a data-m href="${c.slug}.html">Ver categoria</a>
         </div>
         <div class="rail">
           <div class="rail-track">${prods.map(card).join("")}</div>
@@ -285,10 +306,9 @@
     const prods = byCat(slug);
 
     $("#cat-top").innerHTML = `
-      <img src="assets/marca/robalo.svg" alt="" width="920" height="430">
-      <div class="wrap">
+            <div class="wrap">
         <a href="index.html">Início</a>
-        <h1>${esc(nome)}</h1>
+        <h1 data-split>${esc(nome)}</h1>
         <p>${CAT_DESC[slug] || ""}</p>
       </div>`;
 
@@ -332,6 +352,7 @@
       if (sorts[ordem]) list.sort(sorts[ordem]);
       $("#cat-grid").innerHTML = list.length ? list.map(card).join("") : `<p class="none">Nenhum produto com esse filtro.</p>`;
       watchCards();
+      window.EFEITOS?.watch($("#cat-grid"));
     };
     draw();
     $("#cat-sort").addEventListener("change", (e) => { ordem = e.target.value; draw(); });
@@ -392,7 +413,32 @@
     </button>`;
   }
 
-  function openProduct(id) {
+  // View Transitions: a foto tocada cresce até virar a galeria (onde não há suporte, abre direto)
+  function morph(from, to, change) {
+    if (!document.startViewTransition || REDUCE || !from) return change();
+    from.style.viewTransitionName = "foto";
+    const vt = document.startViewTransition(() => {
+      from.style.viewTransitionName = "";
+      change();
+      const t = to();
+      if (t) t.style.viewTransitionName = "foto";
+    });
+    vt.finished.finally(() => { const t = to(); if (t) t.style.viewTransitionName = ""; });
+  }
+
+  let origem = null;
+  function openProduct(id, t) {
+    const box = t && (t.closest(".card") || t.closest(".offer") || t);
+    origem = box && (box.querySelector("img.active") || box.querySelector("img"));
+    morph(origem, () => $("#pm-img"), () => showProduct(id));
+  }
+  function closeProduct() {
+    const o = origem && origem.isConnected && origem.getBoundingClientRect();
+    const vis = o && o.width && o.bottom > 0 && o.top < innerHeight;
+    morph(vis ? $("#pm-img") : null, () => origem, () => closePanel("#product-modal"));
+  }
+
+  function showProduct(id) {
     const p = byId(id);
     if (!p) return;
     closePanel("#search-overlay");
@@ -465,7 +511,7 @@
   // Fecha só o painel que está por cima
   function closeTop() {
     for (const s of ["#checkout-modal", "#search-overlay", "#product-modal", "#cart-drawer", "#sheet"]) {
-      if ($(s).classList.contains("open")) return closePanel(s);
+      if ($(s).classList.contains("open")) return s === "#product-modal" ? closeProduct() : closePanel(s);
     }
   }
   function trapTab(e) {
@@ -482,6 +528,8 @@
   const ACTIONS = {
     add(t) {
       Cart.add(t.dataset.add, 1);
+      const de = t.closest(".card, .offer");
+      window.voar?.(de && (de.querySelector("img.active") || de.querySelector("img")));
       if (!t.classList.contains("card-add")) return;
       t.classList.add("added");
       t.innerHTML = ICON("check");
@@ -489,7 +537,7 @@
     },
     cartOpen: () => Cart.open(),
     cartClose: () => Cart.close(),
-    cartClear: () => { if (Cart.count() && confirm("Limpar todo o carrinho?")) Cart.clear(); },
+    cartClear: () => { if (Cart.count()) Cart.clear(); },
     checkout: () => Cart.startCheckout(),
     checkoutClose: () => Cart.closeCheckout(),
     checkoutConfirm: () => Cart.confirmCheckout(),
@@ -501,12 +549,12 @@
       const track = $(".rail-track", t.closest(".rail"));
       track.scrollBy({ left: +t.dataset.rail * track.clientWidth * 0.8, behavior: REDUCE ? "auto" : "smooth" });
     },
-    open: (t) => openProduct(t.dataset.open),
-    productClose: () => closePanel("#product-modal"),
+    open: (t) => openProduct(t.dataset.open, t),
+    productClose: () => closeProduct(),
     pm(t) { PM.idx += +t.dataset.pm; drawPhoto(); },
     pmthumb(t) { PM.idx = +t.dataset.pmthumb; drawPhoto(); },
     pmqty(t) { PM.qty = Math.max(1, PM.qty + +t.dataset.pmqty); $("#pm-qtyval").textContent = PM.qty; },
-    pmAdd(t) { Cart.add(t.dataset.pmAdd, PM.qty); closePanel("#product-modal"); },
+    pmAdd(t) { window.voar?.($("#pm-img")); Cart.add(t.dataset.pmAdd, PM.qty); closePanel("#product-modal"); },
     act(t) {
       const id = t.closest(".cart-item")?.dataset.id;
       if (id) Cart[t.dataset.act](id);
@@ -575,6 +623,7 @@
   buildPanels();
   const list = $("#cats-list");
   if (list) list.innerHTML = catLinks(document.body.dataset.categoria);
+  renderDeck();
   renderHome();
   renderCategory();
   buildFooter();

@@ -5,46 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Caieiras Pesca · Equipamentos para quem vive a pesca</title>
   <meta name="description" content="Loja de pesca da Grande Vitória/ES. Varas, molinetes, iscas, linhas, vestuário, facas, coolers e acessórios, selecionados por quem cresceu à beira d'água. Peça pelo WhatsApp.">
-  <meta name="theme-color" content="#eec81d">
+  <meta name="theme-color" content="#0a2238">
   <meta property="og:title" content="Caieiras Pesca · Equipamentos para quem vive a pesca">
   <meta property="og:description" content="Da vara ao molinete: o melhor da pesca esportiva com o carinho de filhos de pescador.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/marca/icone.png">
   <link rel="apple-touch-icon" href="assets/marca/icone.png">
-  <link rel="preload" href="assets/fontes/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/marca/isotipo.webp" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20270101">
+  <link rel="preload" href="assets/fontes/londrina-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cena/foto.webp?v=20270102" as="image">
+  <link rel="stylesheet" href="css/styles.css?v=20270102">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="home">
-  <main id="conteudo">
+  <img class="foto-base" src="assets/cena/foto.webp?v=20270102" alt="" width="1320" height="1995">
+  <canvas id="cena" aria-hidden="true"></canvas>
 
+  <main id="conteudo">
+    <!-- Os trechos entre data-de e data-ate aparecem conforme o avanço da rolagem (0 a 1) -->
     <section class="hero" id="topo">
-      <div class="hero-sea" aria-hidden="true"></div>
-      <!-- A cena inteira é medida em "em": mudar o font-size de .scene redimensiona tudo junto -->
-      <div class="scene" aria-hidden="true">
-        <img class="scene-boat" src="assets/marca/isotipo.webp" alt="" width="900" height="737">
-        <svg class="scene-line" viewBox="0 0 200 300" fill="none">
-          <path d="M104 4C60 6 40 30 40 76V196" stroke="#fff" stroke-width="1.6"/>
-          <g class="lure">
-            <path d="M40 196C54 206 56 232 40 254C24 232 26 206 40 196Z" fill="#d37f27"/>
-            <path d="M40 196C47 206 48 232 40 254Z" fill="#eec81d"/>
-            <circle cx="36" cy="211" r="3.4" fill="#0c1d2e"/>
-            <path d="M40 254V274C40 288 60 288 60 272L54 278" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
-        <img class="scene-fish" src="assets/marca/robalo.svg" alt="" width="920" height="430">
-      </div>
-      <div class="wrap hero-text">
-        <h1>Sua próxima grande fisgada começa aqui.</h1>
-        <p>Da vara ao molinete, das iscas aos acessórios: o melhor da pesca esportiva com o carinho de quem cresceu à beira d'água.</p>
+      <div class="hero-pin">
+        <div class="wrap beat beat-1" data-beat="-1 .2">
+          <h1 data-split>Sua próxima grande fisgada começa aqui.</h1>
+        </div>
+        <div class="wrap beat" data-beat=".48 .71">
+          <p>Da vara ao molinete, das iscas aos acessórios.</p>
+        </div>
+        <div class="wrap beat" data-beat=".79 .97">
+          <p>O melhor da pesca esportiva, com o carinho de quem cresceu à beira d'água.</p>
+        </div>
       </div>
     </section>
 
-    <section class="cats" aria-labelledby="cats-t">
-      <div class="wrap">
-        <h2 id="cats-t">Explore por categoria</h2>
-        <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
+    <section class="deck" id="categorias" aria-labelledby="cats-t">
+      <div class="deck-pin">
+        <h2 id="cats-t" class="wrap" data-split>Explore por categoria</h2>
+        <nav class="deck-track" id="deck" aria-label="Categorias"></nav>
       </div>
     </section>
 
@@ -54,26 +50,29 @@
       <div class="wrap" id="home-categories"></div>
     </section>
 
-    <section class="about" id="sobre">
-      <div class="wrap about-grid">
-        <div class="about-copy">
+    <section class="port" id="sobre">
+      <div class="port-pin">
+        <div class="port-img"><img src="assets/marca/molinete-no-pier.webp" alt="Molinete prateado apoiado no píer, com o mar ao fundo" width="960" height="1280" loading="lazy"></div>
+        <div class="wrap port-copy">
           <h2>Uma loja que nasceu na beira d'água</h2>
-          <p class="lead">A Caieiras Pesca foi criada por filhos de pescador. Mais do que vender equipamentos, a gente divulga e vive a pesca, e quer que cada cliente sinta esse pertencimento.</p>
-          <dl>
-            <div><dt>Curadoria de quem entende</dt><dd>Equipamentos testados por quem pesca de verdade, sem enrolação.</dd></div>
-            <div><dt>Atendimento direto</dt><dd>Tire dúvidas e finalize seu pedido pelo WhatsApp, de pescador pra pescador.</dd></div>
-            <div><dt>Retirada ou entrega</dt><dd>Combine a retirada na loja ou o envio dos seus produtos com a gente.</dd></div>
-            <div><dt>Paixão pela pesca</dt><dd>A gente não só vende: a gente vive cada amanhecer no mar.</dd></div>
-          </dl>
+          <p>A Caieiras Pesca foi criada por filhos de pescador. Mais do que vender equipamentos, a gente divulga e vive a pesca, e quer que cada cliente sinta esse pertencimento.</p>
         </div>
-        <img class="about-photo" src="assets/marca/molinete-no-pier.webp" alt="Molinete prateado apoiado no píer, com o mar ao fundo" width="960" height="1280" loading="lazy">
       </div>
+    </section>
+
+    <section class="wrap values" aria-label="Como a gente trabalha">
+      <dl>
+        <div data-m><dt>Curadoria de quem entende</dt><dd>Equipamentos testados por quem pesca de verdade, sem enrolação.</dd></div>
+        <div data-m><dt>Atendimento direto</dt><dd>Tire dúvidas e finalize seu pedido pelo WhatsApp, de pescador pra pescador.</dd></div>
+        <div data-m><dt>Retirada ou entrega</dt><dd>Combine a retirada na loja ou o envio dos seus produtos com a gente.</dd></div>
+        <div data-m><dt>Paixão pela pesca</dt><dd>A gente não só vende: a gente vive cada amanhecer no mar.</dd></div>
+      </dl>
     </section>
 
     <section class="voices" id="depoimentos">
       <div class="wrap">
-        <h2>O que dizem nossos pescadores</h2>
-        <div class="voices-grid">
+        <h2 data-split>O que dizem nossos pescadores</h2>
+        <div class="stack">
           <figure>
             <blockquote>Comprei meu molinete e tirei dúvida no WhatsApp na hora. Atendimento de quem realmente pesca. Voltarei com certeza!</blockquote>
             <figcaption><strong>Rafael Andrade</strong> Pesca embarcada</figcaption>
@@ -90,21 +89,23 @@
       </div>
     </section>
 
-    <section class="place" id="mapa">
+    <section class="place wrap" id="mapa">
       <div class="place-info">
-        <h2>Venha tomar um café e falar de pesca</h2>
-        <address>Rua Felicidade Correa dos Santos, 910<br>São Pedro, Vitória/ES</address>
-        <p>Segunda a sábado, das 8h às 19h<br>Domingo, até as 17h</p>
-        <p><a href="https://wa.me/5527996209785" target="_blank" rel="noopener">(27) 99620-9785</a></p>
-        <a class="btn btn-yellow" href="https://www.google.com/maps/search/?api=1&query=Rua%20Felicidade%20Correia%20dos%20Santos%2C%20910%2C%20S%C3%A3o%20Pedro%2C%20Vit%C3%B3ria%20-%20ES" target="_blank" rel="noopener">Como chegar</a>
+        <h2 data-split>Venha tomar um café e falar de pesca</h2>
+        <address data-m>Rua Felicidade Correa dos Santos, 910<br>São Pedro, Vitória/ES</address>
+        <p data-m>Segunda a sábado, das 8h às 19h<br>Domingo, até as 17h</p>
+        <p data-m><a href="https://wa.me/5527996209785" target="_blank" rel="noopener">(27) 99620-9785</a></p>
+        <a class="btn btn-yellow" data-m href="https://www.google.com/maps/search/?api=1&query=Rua%20Felicidade%20Correia%20dos%20Santos%2C%20910%2C%20S%C3%A3o%20Pedro%2C%20Vit%C3%B3ria%20-%20ES" target="_blank" rel="noopener">Como chegar</a>
       </div>
       <div id="map" role="region" aria-label="Mapa da loja"></div>
     </section>
   </main>
 
-  <script src="js/icons.js?v=20270101"></script>
-  <script src="js/data.js?v=20270101"></script>
-  <script src="js/cart.js?v=20270101"></script>
-  <script src="js/ui.js?v=20270101"></script>
+  <script src="js/icons.js?v=20270102"></script>
+  <script src="js/data.js?v=20270102"></script>
+  <script src="js/cart.js?v=20270102"></script>
+  <script src="js/ui.js?v=20270102"></script>
+  <script src="js/cena.js?v=20270102"></script>
+  <script src="js/efeitos.js?v=20270102"></script>
 </body>
 </html>

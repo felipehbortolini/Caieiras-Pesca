@@ -5,26 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Varas · Caieiras Pesca</title>
   <meta name="description" content="Varas na Caieiras Pesca. Adicione ao carrinho e finalize seu pedido pelo WhatsApp.">
-  <meta name="theme-color" content="#eec81d">
+  <meta name="theme-color" content="#0a2238">
   <link rel="icon" href="assets/marca/icone.png">
   <link rel="apple-touch-icon" href="assets/marca/icone.png">
-  <link rel="preload" href="assets/fontes/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20270101">
+  <link rel="preload" href="assets/fontes/londrina-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20270102">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="categoria" data-categoria="varas">
+  <canvas id="cena" aria-hidden="true"></canvas>
   <main id="conteudo">
     <section class="cat-top" id="cat-top"></section>
     <section class="catalog"><div class="wrap" id="category-content"></div></section>
     <section class="cats" aria-labelledby="cats-t">
       <div class="wrap">
-        <h2 id="cats-t">Outras categorias</h2>
+        <h2 id="cats-t" data-split>Outras categorias</h2>
         <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
       </div>
     </section>
   </main>
-  <script src="js/icons.js?v=20270101"></script>
-  <script src="js/data.js?v=20270101"></script>
-  <script src="js/cart.js?v=20270101"></script>
-  <script src="js/ui.js?v=20270101"></script>
+  <script src="js/icons.js?v=20270102"></script>
+  <script src="js/data.js?v=20270102"></script>
+  <script src="js/cart.js?v=20270102"></script>
+  <script src="js/ui.js?v=20270102"></script>
+  <script src="js/cena.js?v=20270102"></script>
+  <script src="js/efeitos.js?v=20270102"></script>
 </body>
 </html>

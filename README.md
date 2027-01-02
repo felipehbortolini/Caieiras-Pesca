@@ -6,7 +6,12 @@ Site-catálogo da Caieiras Pesca, loja de pesca da Grande Vitória/ES. HTML, CSS
 
 A loja vem primeiro: abertura curta com a foto da garça e o mar em 3D, e os produtos logo abaixo. Comandos no padrão do macOS (barra de vidro, menus que nascem do botão, respostas em mola).
 
-- `js/cena.js`: cena 3D da abertura (WebGL2, sem bibliotecas). A cada 7 segundos (`CICLO`) a isca é arremessada e fisga um produto em estoque, com nome e preço clicáveis, sem depender da rolagem. Só entram produtos com recorte em `assets/cena/recortes/`, feitos por `ferramentas/recortar.py`. Carrega depois da página, ajusta a resolução ao aparelho e para quando sai da tela. Sem WebGL2 ou com economia de dados, fica a foto.
+- `js/cena.js`: cena 3D da abertura (WebGL2, sem bibliotecas). Roteiro de 4,3 segundos: o pescador arremessa, a câmera mergulha com a isca até o fundo do mar, a garateia engata na argola da seção Produtos e ele a iça até a tela. A seção é o HTML normal (`#produtos`): o script só move o `transform` dela, então o lugar no layout, o SEO e os cliques não mudam.
+  - Os tempos ficam no começo do Roteiro (`ARMA`, `AGUA`, `FISGA`, `PUXA`, `FIM`), o caminho da câmera em `CAMERA` e o da seção em `ICA`. No CSS, `--topo` diz onde a seção para.
+  - Não prende a rolagem: rolar, tocar ou teclar acelera; clicar em "Ver produtos" encerra. Roda ao abrir ou recarregar a página inicial, e não ao voltar de outra página do site.
+  - Sem WebGL2, com economia de dados, com movimento reduzido ou se a cena não carregar em 4 s, os produtos aparecem no lugar sem o roteiro. Fora da tela, a cena para.
+  - Para conferir um instante no console: `CENA.quadro(2.1)`.
+- `ferramentas/isca.py`: gera a isca, a argola, as pedras, as algas e a textura da areia. `ferramentas/barco.py`: gera o barco e o pescador.
 - `js/efeitos.js`: brilho e inclinação pelo ponteiro, entrada das seções e skeleton das fotos. Nada roda durante a rolagem.
 - `assets/cena/`: foto, fundo, texturas e modelos 3D. O barco e o pescador foram modelados para a loja por `ferramentas/barco.py`. O peixe é o BarramundiFish, dos exemplos glTF da Khronos (CC0). O ícone do WhatsApp vem do Simple Icons (CC0).
 - Cores (dos logos): azul `#32699f`, laranja `#d37f27`, amarelo `#eec81d`, marrom `#503715`, mais os azuis de apoio em `css/styles.css`.

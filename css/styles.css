@@ -24,6 +24,7 @@
   --r: 22px;
   --gut: max(5vw, 20px);
   --header: 76px;
+  --hh: min(100vh, 1400px); --topo: .635; --lado: clamp(12px, 3.2vw, 56px); /* abertura: altura, onde a placa de produtos para, margem dela */
   --ease: cubic-bezier(.2, .9, .2, 1);
   /* Molas no padrão do macOS (resposta e quique), amostradas em linear() */
   --liso: linear(0, 0.062, 0.193, 0.34, 0.479, 0.598, 0.695, 0.772, 0.832, 0.877, 0.91, 0.935, 0.954, 0.967, 0.976, 0.983, 0.988, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 0.999, 0.999, 1, 1);
@@ -56,6 +57,8 @@ address { font-style: normal; }
 
 /* ---------- Fundo: uma imagem parada do mar, sem custo na rolagem ---------- */
 body::before { content: ""; position: fixed; z-index: -2; inset: 0 0 auto; height: 100vh; height: 100lvh; background: #123f61 url("../assets/cena/fundo.webp") 50% 0 / cover; pointer-events: none; }
+
+@supports (height: 1svh) { :root { --hh: min(100svh, 1400px); } }
 
 /* ---------- Movimento ---------- */
 .js [data-m] { opacity: 0; translate: 0 28px; transition: opacity .5s, translate .8s var(--liso), scale .9s var(--gel); transition-delay: calc(var(--i, 0) * 60ms), calc(var(--i, 0) * 60ms), 0s; }
@@ -106,17 +109,15 @@ body::before { content: ""; position: fixed; z-index: -2; inset: 0 0 auto; heigh
 .top-menu svg { width: 19px; height: 19px; }
 
 /* ---------- Abertura ---------- */
-.hero { position: relative; isolation: isolate; height: min(88vh, 900px); height: min(88svh, 900px); overflow: hidden; }
-.foto-base, #cena { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); }
+@property --esm { syntax: "<percentage>"; inherits: false; initial-value: 86%; }
+.hero { position: relative; isolation: isolate; height: var(--hh); overflow: hidden; }
+.foto-base, #cena { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; --esm: 86%; -webkit-mask: linear-gradient(#000 var(--esm), transparent); mask: linear-gradient(#000 var(--esm), transparent); }
+.pesca .foto-base, .pesca #cena { --esm: 100%; } /* no fundo do mar a areia vai até a borda */
 .foto-base { object-fit: cover; object-position: 50% 100%; }
-#cena { opacity: 0; transition: opacity .9s; }
+#cena { opacity: 0; transition: opacity .5s, --esm .8s; }
 #cena.on { opacity: 1; }
 .foto-base { transition: opacity .1s; }
-.viva .foto-base { opacity: 0; transition-delay: .9s; } /* senão ela aparece por baixo do esmaecer da cena */
-.fisgado { position: absolute; z-index: 1; top: 0; left: 0; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 15px; border-radius: 99px; background: rgb(10 34 56 / .82); box-shadow: var(--borda), 0 10px 26px rgb(3 12 22 / .4); color: #fff; font-size: .95rem; white-space: nowrap; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
-.fisgado.on { opacity: 1; visibility: visible; }
-.fisgado b { font-weight: 600; }
-.fisgado span { padding: 4px 11px; border-radius: 99px; background: var(--yellow); color: #14202c; font-weight: 700; }
+.viva .foto-base { opacity: 0; transition-delay: .5s; } /* senão ela aparece por baixo do esmaecer da cena */
 .hero-copy { position: relative; padding-top: calc(var(--header) + clamp(18px, 5svh, 56px)); }
 .hero-copy::before { content: ""; position: absolute; z-index: -1; inset: -10% 35% -30% -20%; background: radial-gradient(closest-side, rgb(7 24 48 / .58), transparent); }
 .hero h1 { max-width: 7.4em; font-size: clamp(3.1rem, min(6vw, 11.5vh), 6.4rem); line-height: .92; text-shadow: 0 2px 24px rgb(5 20 45 / .5); }
@@ -137,7 +138,25 @@ body::before { content: ""; position: fixed; z-index: -2; inset: 0 0 auto; heigh
 /* ---------- Catálogo ---------- */
 .catalog { padding-block: clamp(26px, 4vw, 56px) clamp(50px, 7vw, 100px); }
 .catalog > h2 { margin-bottom: 20px; }
-#produtos { scroll-margin-top: 0; }
+#produtos { scroll-margin-top: calc(var(--header) * -1 + 84px); }
+
+/* A seção Produtos é a placa que a isca puxa do fundo (js/cena.js move só o transform; o lugar dela no layout nunca muda) */
+.placa { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 clamp(20px, 3vw, 48px); width: min(100% - 2 * var(--lado), 1400px); margin: calc(var(--hh) * (var(--topo) - 1)) auto 0; padding: 26px clamp(18px, 2.4vw, 38px) clamp(34px, 4vw, 60px); border-radius: 32px; transform-origin: 50% 0;
+  background: radial-gradient(90% 420px at 50% 0, rgb(92 158 214 / .42), transparent), linear-gradient(#1d4c77, #153b5d 360px, #0f2c47 1200px, #0e2941); box-shadow: inset 0 0 0 1px rgb(190 222 250 / .16), inset 0 1.5px 0 rgb(226 242 255 / .50), inset 0 14px 30px -18px rgb(200 232 255 / .5), 0 -14px 40px -10px rgb(3 18 32 / .45), 0 40px 90px -30px rgb(2 10 18 / .8); }
+.placa > * { grid-column: 1 / -1; }
+.placa > h2 { grid-column: 1; margin: 0; font-size: clamp(2.3rem, 3.3vw, 3.1rem); }
+.placa > .tools { grid-column: 2; margin: 0; }
+.placa > .grid { margin-top: 24px; }
+.placa > .chapa { position: absolute; left: 50%; top: -13px; width: 104px; margin-left: -52px; filter: drop-shadow(0 3px 5px rgb(2 12 22 / .55)); }
+.ajuda { display: none; }
+.pesca .placa { transform: translate3d(0, calc(var(--hh) * .46), 0); will-change: transform; }
+.pesca.solta .placa { transform: none; transition: transform .95s var(--liso); }
+.placa > .chapa, .placa > .veu { grid-area: auto; }
+.veu { position: absolute; z-index: 3; inset: 0; border-radius: 32px; background: #0b3554; opacity: 0; pointer-events: none; will-change: opacity; }
+.frente { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 0; pointer-events: none; }
+.frente i { position: absolute; left: -96px; top: -96px; width: 192px; height: 192px; background-size: cover; opacity: 0; will-change: transform, opacity; }
+.duna { position: absolute; left: 0; top: 0; width: 100%; height: 64px; visibility: hidden; }
+.frente .b { left: -24px; top: -24px; width: 48px; height: 48px; }
 
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--r); perspective: 1000px; }
 .card.hit .card-pic { outline: 4px solid var(--yellow); outline-offset: 6px; }
@@ -407,7 +426,6 @@ html.vt .pm-card, html.vt .modal-wrap, html.vt .modal-bg { transition: none !imp
   .cart-drawer { top: max(8px, env(safe-area-inset-top)); right: 8px; bottom: 8px; width: calc(100% - 16px); border-radius: 34px; }
   .toast { left: 12px; right: 12px; top: 10px; width: auto; transform: translate3d(0, -130px, 0); }
   .top-menu span { display: none; }
-  .hero { height: 84vh; height: 84svh; }
   .hero h1 { font-size: clamp(2.7rem, 12.6vw, 4.6rem); }
   .hero-copy::before { inset: -10% -10% 45%; }
 
@@ -448,8 +466,16 @@ html.vt .pm-card, html.vt .modal-wrap, html.vt .modal-bg { transition: none !imp
   .js [data-m] { opacity: 1; translate: none; }
 }
 
-/* Em pé (celular e tablet): texto no alto, barco no meio, botões ao alcance do polegar */
+/* Em pé (celular e tablet): texto no alto, barco no meio, produtos subindo por baixo */
 @media (max-width: 760px), (orientation: portrait) {
-  .hero-copy { display: flex; flex-direction: column; height: 100%; padding-bottom: 14px; }
-  .hero-acts { margin-top: auto; }
+  :root { --topo: .715; --lado: 10px; }
+  .hero-acts { display: none; } /* a própria placa de produtos já está na tela; a ajuda vai para dentro dela */
+  .placa { grid-template-columns: minmax(0, 1fr) auto; padding: 20px 14px 34px; border-radius: 28px; }
+  .veu { border-radius: 28px; }
+  .placa > h2 { font-size: 2.25rem; }
+  .placa > .tools { grid-column: 1 / -1; margin-top: 12px; }
+  .placa > .grid { margin-top: 18px; }
+  .ajuda { display: inline-flex; align-items: center; grid-column: 2; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--realce); box-shadow: var(--borda); font-size: 16px; font-weight: 600; white-space: nowrap; text-decoration: none; }
+  .ajuda svg { width: 20px; height: 20px; margin-right: 8px; flex: none; }
 }
+@media (max-width: 480px) { .placa .filters button { padding-inline: 9px; font-size: 15px; } }

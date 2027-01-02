@@ -1,16 +1,14 @@
-/* Caieiras Pesca: cena 3D do fundo (WebGL2, sem bibliotecas).
-   Um shader de tela cheia desenha a foto do topo (com a água viva) e o mar por dentro;
-   casco, isca e peixes são malhas de assets/cena/. A rolagem da página move a câmera:
-   s = 0..1  mergulho (seção .hero)      s = 1..2  descida até a areia (resto da página) */
+/* Caieiras Pesca: cena 3D da abertura (WebGL2, sem bibliotecas).
+   Enquadramento meio dentro, meio fora d'água: a foto em cima, o peixe embaixo.
+   Só existe na abertura, começa depois que a página carregou e para quando sai da tela. */
 (function () {
   "use strict";
   const canvas = document.getElementById("cena");
-  if (!canvas) return;
+  if (!canvas || navigator.connection?.saveData) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+  const gl = canvas.getContext("webgl2", { antialias: (devicePixelRatio || 1) < 1.5, alpha: false, powerPreference: "high-performance" });
   if (!gl) return;
-  const V = "?v=20270102";
-  const home = document.body.dataset.page === "home";
+  const V = "?v=20270103";
 
   /* ---------- Shaders ---------- */
   const COMMON = `#version 300 es
@@ -23,7 +21,7 @@ float swell(vec2 p){return .085*sin(p.x*.62+uT*.95)+.06*sin(dot(p,vec2(.35,.8))-
 float altura(vec2 p){return swell(p)+(textureLod(uOndas,p/13.+uT*vec2(.012,.006),2.).b-.5)*.34;}
 /* Linha d'água na "lente": pontos a 0,9 m da câmera, acima ou abaixo da onda */
 float lente(vec3 p){vec3 d=p-uCam;vec3 q=uCam+d*(.9/max(dot(d,uF),.01));
-  return swell(q.xz)+(textureLod(uOndas,q.xz/13.+uT*vec2(.012,.006),0.).b-.5)*.34+.020*sin(q.x*5.3+uT*1.7+sin(q.x*2.1-uT))+.008*sin(q.x*11.-uT*2.3)-q.y;}
+  return swell(q.xz)*.38+.022*sin(q.x*2.3-uT*1.3+sin(q.x*1.1+uT*.4))+.012*sin(q.x*5.3+uT*1.7+sin(q.x*2.1-uT))+.004*sin(q.x*11.-uT*2.3)-q.y;}
 vec3 dec(vec3 c){return c*c*(c*.305+.682)+c*.0125;}
 vec3 tom(vec3 x){x*=1.05;x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);return pow(clamp(x,0.,1.),vec3(1./2.2));}
 vec3 agua(vec3 rd,float y){
@@ -104,10 +102,10 @@ void main(){
     }
     vec3 e=exp(-K*T);c=s*e+agua(rd,uCam.y)*(1.-e);
     /* feixes de luz: soma da cáustica borrada ao longo do raio */
-    float dz=1.15,z=dz*(.3+.4*h12(gl_FragCoord.xy)),f=0.;
-    for(int i=0;i<12;i++){if(z>T)break;vec3 p=ro+rd*z;vec2 q=(p.xz-SOLAGUA.xz/SOLAGUA.y*p.y)/8.5+uT*vec2(.006,.004);
+    float dz=1.5,z=dz*(.3+.4*h12(gl_FragCoord.xy)),f=0.;
+    for(int i=0;i<9;i++){if(z>T)break;vec3 p=ro+rd*z;vec2 q=(p.xz-SOLAGUA.xz/SOLAGUA.y*p.y)/8.5+uT*vec2(.006,.004);
       f+=pow(textureLod(uRuido,q,3.2).r,1.8)*exp(-z*.11+p.y*.062);z+=dz;}
-    c+=vec3(.20,.50,.58)*f*.22*(.35+1.4*pow(max(dot(rd,SOLAGUA)*.5+.5,0.),3.));
+    c+=vec3(.20,.50,.58)*f*.29*(.35+1.4*pow(max(dot(rd,SOLAGUA)*.5+.5,0.),3.));
     /* menisco: fio claro onde a lente corta a água */
     c+=vec3(.5,.55,.5)*(smoothstep(.007,.0,li)*.55+smoothstep(.05,.0,li)*.10);
   }
@@ -271,16 +269,6 @@ in float vA,vB;in vec3 vW;out vec4 o;void main(){if(lente(vW)<0.)discard;vec2 q=
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
     return o;
   };
-  // Curva suave por pontos [s, x, y, z...]
-  function path(k, s) {
-    let i = 0;
-    while (i < k.length - 2 && s > k[i + 1][0]) i++;
-    const a = k[i], b = k[i + 1], p = k[i - 1] || a, n = k[i + 2] || b, d = b[0] - a[0], t = clamp((s - a[0]) / d);
-    return a.slice(1).map((_, j) => {
-      const q = j + 1, m0 = p === a ? 0 : (b[q] - p[q]) / (b[0] - p[0]) * d, m1 = n === b ? 0 : (n[q] - a[q]) / (n[0] - a[0]) * d, t2 = t * t, t3 = t2 * t;
-      return (2 * t3 - 3 * t2 + 1) * a[q] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * b[q] + (t3 - t2) * m1;
-    });
-  }
   // Matriz de um objeto que olha na direção d (-z local)
   function aim(p, d, k, roll = 0) {
     const z = norm(d).map((v) => -v); let x = norm(cross([0, 1, 0], z)), y = cross(z, x);
@@ -290,25 +278,11 @@ in float vA,vB;in vec3 vW;out vec4 o;void main(){if(lente(vW)<0.)discard;vec2 q=
   }
 
   /* ---------- Roteiro ---------- */
-  const ISCA = [-3.38, -2.3, 0];
-  const CAM = [ // s, posição, alvo
-    [0, -2.2, 1.5, 7.4, -2.2, 1.5, 0],
-    [.14, -2.2, .85, 7.2, -2.2, .85, 0],
-    [.28, -2.2, .05, 6.8, -2.2, .05, 0],
-    [.42, -2.3, -.85, 6.0, -2.3, -.55, 0],
-    [.58, -2.9, -2.15, 4.3, -3.0, -2.0, 0],
-    [.80, -2.85, -2.42, 2.9, -2.85, -2.38, 0],
-    [1, -3.1, -3.9, 3.6, -3.3, -4.4, 0],
-    [2, -3, -23.4, 4, -3, -23.9, -2],
-  ];
-  const PEIXE = [ // s, centro do peixe
-    [.40, 3.6, -4.6, -8], [.56, .9, -3.2, -3.6], [.68, -1.35, -2.55, -.9], [.77, -2.42, -2.36, -.05], [.84, -2.75, -2.42, .15], [.93, -5.2, -3.6, -.6], [1.04, -10, -6, -3],
-  ];
-  const LEN = .645;
+  const ISCA = [-1.1, -1.05, .6];
   const sun = norm([-.45, .62, -.64]);
   const FOTO = [1320, 1995, .5]; // largura, altura, centro horizontal (a garça)
   const frame = { uSun: sun, uOndas: 0, uRuido: 1, uCor: 2, uRelevo: 3, uFoto: 4, uMasc: 5 };
-  let P = {}, M = {}, W = 0, H = 0, q = 1, mx = 0, my = 0, tx = 0, ty = 0, lz = 0, lzAlvo = 0, lxp = 0, lyp = 0, ax = 0, ay = 0, fundo = 0;
+  let P = {}, M = {}, W = 0, H = 0, q = 1, mx = 0, my = 0, tx = 0, ty = 0, lz = 0, lzAlvo = 0, lxp = 0, lyp = 0, ax = 0, ay = 0;
 
   const linha = { vao: gl.createVertexArray(), buf: gl.createBuffer(), d: new Float32Array(48 * 2 * 7) };
   gl.bindVertexArray(linha.vao);
@@ -318,29 +292,24 @@ in float vA,vB;in vec3 vW;out vec4 o;void main(){if(lente(vW)<0.)discard;vec2 q=
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 28, 16);
   const nada = gl.createVertexArray();
 
-  const CARDUMES = [[-8, 9], [-13, 8], [-19, 7]].flatMap(([y, n], c) =>
-    Array.from({ length: n }, (_, i) => { const r = (k) => { const v = Math.sin(i * 12.99 + c * 78.2 + k * 37.7) * 43758.5; return v - Math.floor(v); };
-      return { y: y + r(1) * 2.2, c, a: r(2) * .95, r: 5.2 + r(3) * 2.6, k: .55 + r(4) * .5, f: r(5) * 9 }; }));
+  const CARDUME = Array.from({ length: 9 }, (_, i) => { const r = (k) => { const v = Math.sin(i * 12.99 + k * 37.7) * 43758.5; return v - Math.floor(v); };
+    return { y: -1.5 - r(1) * 1.9, a: r(2) * .9, r: 3.6 + r(3) * 1.8, k: .5 + r(4) * .35, f: r(5) * 9 }; });
 
-  function render(s, t) {
+  // s = 0 só a foto, s = 1 metade dentro d'água; r = quanto a abertura já rolou
+  function render(s, t, r = 0) {
     const asp = W / H, tall = asp < .9;
-    let c = path(CAM, s);
-    const calm = 1 - ss(.9, 1, s) * .5;
-    const pos = [c[0] + mx * .35 * calm + Math.sin(t * .23) * .05, c[1] + my * .12 * calm + Math.sin(t * .5) * .03, c[2]];
-    if (tall) pos[2] += mix(3.1, 1.3, ss(.3, .75, s));
-    const F = norm(sub(c.slice(3), pos)), R = norm(cross(F, [0, 1, 0])), U = cross(R, F);
+    const pos = [-2.2 + mx * .3 + Math.sin(t * .23) * .05, mix(1.5, tall ? .22 : .075, s) - r * .5 + my * .03 + Math.sin(t * .5) * .012, tall ? 7.5 : 6.8];
+    const F = [0, 0, -1], R = norm(cross(F, [0, 1, 0])), U = cross(R, F);
     const tan = Math.tan((tall ? 50 : 40) * Math.PI / 360), n = .05, f = 1000;
-    // deslocamento de lente: abre espaço para o texto sem entortar a perspectiva
-    const lx = tall ? 0 : -(.26 * ss(.45, .7, s) * (1 - ss(.92, 1.05, s))), ly = tall ? -.30 * ss(.45, .7, s) * (1 - ss(.92, 1.05, s)) : 0;
+    const lx = 0, ly = 0;
     const proj = new Float32Array([1 / (tan * asp), 0, 0, 0, 0, 1 / tan, 0, 0, lx, ly, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]);
     const view = new Float32Array([R[0], U[0], -F[0], 0, R[1], U[1], -F[1], 0, R[2], U[2], -F[2], 0, -dot(R, pos), -dot(U, pos), dot(F, pos), 1]);
     const dl = norm([0, 1, 2].map((i) => F[i] + R[i] * (ax + lx) * tan * asp + U[i] * (ay + ly) * tan));
-    fundo = pos[1];
     Object.assign(frame, { uLuz: [...dl, lz], uVP: mul(proj, view), uCam: pos, uT: t, uR: R, uU: U, uF: F, uLente: [tan * asp, tan, lx, ly], uTela: [W, H], uPx: H / tan });
 
     // Foto em "cover", presa embaixo; ao descer ela sobe e aproxima
-    const fa = FOTO[0] / FOTO[1], zoom = 1.05 + .10 * ss(0, .34, s), fw = Math.min(1, asp / fa) / zoom, fh = Math.min(1, fa / asp) / zoom;
-    frame.uQuadro = [clamp(FOTO[2] + mx * .008 + Math.sin(t * .09) * .004, fw / 2, 1 - fw / 2), 1 - fh / 2 - my * .004 * (1 - fh) - .002, fw / 2, fh / 2];
+    const fa = FOTO[0] / FOTO[1], zoom = 1.05 + .06 * s, sobe = (tall ? .15 : .08) * s, fw = Math.min(1, asp / fa) / zoom, fh = Math.min(1, fa / asp) / zoom;
+    frame.uQuadro = [clamp(FOTO[2] - (tall ? .12 * s : 0) + mx * .008 + Math.sin(t * .09) * .004, fw / 2, 1 - fw / 2), 1 - fh / 2 - .002 + sobe * fh, fw / 2, fh / 2]; // sobe: a foto sai do caminho enquanto a água chega
     gl.viewport(0, 0, W, H);
     gl.disable(gl.BLEND);
     gl.enable(gl.DEPTH_TEST);
@@ -351,55 +320,25 @@ in float vA,vB;in vec3 vW;out vec4 o;void main(){if(lente(vW)<0.)discard;vec2 q=
     gl.depthFunc(gl.LEQUAL);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-    // Barco acompanha as mesmas ondas do shader
-    const sw = .085 * Math.sin(t * .95) + .06 * Math.sin(-t * 1.15), ro = .030 * Math.sin(t * .95 + 1.3), pi = .035 * Math.sin(t * 1.15 + .4);
-    const cr = Math.cos(ro), sr = Math.sin(ro), cp = Math.cos(pi), sp = Math.sin(pi);
-    const MB = new Float32Array([cr, sr, 0, 0, -sr * cp, cr * cp, sp, 0, sr * sp, -cr * sp, cp, 0, 0, sw, 0, 1]);
-    const onBoat = (v) => [0, 1, 2].map((i) => MB[i] * v[0] + MB[4 + i] * v[1] + MB[8 + i] * v[2] + MB[12 + i]);
-    if (pos[1] < .8 && s < .95) {
-      use(P.malha, { uM: MB, uBrilho: .1 });
-      draw(M.barco);
-    }
-
-    // Peixe grande: persegue a isca e, depois do mergulho, ronda a câmera
-    const K = 2.35;
-    const fishes = [];
-    let lure = [ISCA[0] + Math.sin(t * .7) * .05, ISCA[1] + sw * .6 + Math.sin(t * 1.1) * .05, ISCA[2]], tilt = Math.sin(t * .7) * .12;
-    if (s > .38 && s < 1.04) {
-      const fp = path(PEIXE, s), d = norm(sub(path(PEIXE, s + .03), path(PEIXE, s - .03)));
-      const calmY = 1 - ss(.7, .77, s) * (1 - ss(.84, .9, s));
-      fp[1] += Math.sin(t * .8) * .07 * calmY;
-      const dir = norm([d[0], d[1] * .6, d[2]]);
-      fishes.push([aim(fp, dir, K, Math.sin(t * .6) * .05), [t * 5.2 + s * 46, Math.sin(s * 30) * .5, 1]]);
-      const bite = ss(.772, .80, s);
-      const mouth = fp.map((v, i) => v + dir[i] * LEN * K * .49);
-      mouth[1] -= .05;
-      lure = lure.map((v, i) => mix(v, mouth[i], bite));
-      tilt += bite * -1.1;
-    }
-    if (s > 1.02) {
-      const a = t * .16 + s * 2.4, r = 5.4;
-      const p = [pos[0] + Math.cos(a) * r, pos[1] - .5 + Math.sin(t * .21) * .7, pos[2] - 7.2 + Math.sin(a) * 3.4];
-      fishes.push([aim(p, [-Math.sin(a) * r, .1, Math.cos(a) * 3.4], K, 0), [t * 3.4, -.5, .8]]);
-    }
-    if (s > .9) for (const e of CARDUMES) {
-      if (Math.abs(e.y - pos[1]) > 7) continue;
-      const a = (e.c % 2 ? -1 : 1) * (t * .13 + e.a) + e.c * 2.1, w = e.c % 2 ? -1 : 1;
-      const p = [pos[0] + Math.cos(a) * e.r, Math.max(e.y + Math.sin(t * .4 + e.f) * .25, -24.4), pos[2] - 7 + Math.sin(a) * e.r * .6];
-      fishes.push([aim(p, [-Math.sin(a) * w, .05, Math.cos(a) * .6 * w], e.k, 0), [t * 7 + e.f, -.3, 1]]);
-    }
-    if (fishes.length) {
+    // A isca balança com a onda e o peixe ronda em volta, chegando perto a cada volta
+    const sw = .085 * Math.sin(t * .95) + .06 * Math.sin(-t * 1.15), tilt = Math.sin(t * .7) * .12;
+    const lure = [ISCA[0] + Math.sin(t * .7) * .05, ISCA[1] + sw * .6 + Math.sin(t * 1.1) * .05, ISCA[2]];
+    if (pos[1] < .9) {
+      const a = t * .42 + 2.2, rx = tall ? 1.05 : 2.3, rz = 1.7, K = tall ? 2 : 2.6, fy = tall ? -2.05 : -1.62;
+      const p = [pos[0] + (tall ? 0 : .8) + Math.cos(a) * rx, fy + Math.sin(t * .37) * .2, Math.sin(a) * rz - .9];
+      const fishes = [[aim(p, [-Math.sin(a) * rx, .12 * Math.cos(t * .37), Math.cos(a) * rz], K, Math.sin(t * .6) * .05), [t * 5.2, -.55, 1]]];
+      for (const e of CARDUME) {
+        const b = -(t * .11 + e.a) + 1.2;
+        fishes.push([aim([pos[0] + Math.cos(b) * e.r, e.y * (tall ? 1.3 : .9) + Math.sin(t * .4 + e.f) * .12, -5 + Math.sin(b) * e.r * .5], [Math.sin(b), .05, -Math.cos(b) * .5], e.k, 0), [t * 7 + e.f, -.3, 1]]);
+      }
       use(P.peixe);
       for (const [m, nado] of fishes) { set({ uM: m, uNado: nado }); draw(M.peixe); }
-    }
 
-    if (s < 1.03) {
       const c2 = Math.cos(tilt), s2 = Math.sin(tilt), k = 1.25;
       use(P.malha, { uM: new Float32Array([c2 * k, s2 * k, 0, 0, -s2 * k, c2 * k, 0, 0, 0, 0, k, 0, ...lure, 1]), uBrilho: 1.1 });
       draw(M.isca);
-      // Linha: da ponta da vara até a isca, com barriga que some quando o peixe puxa
-      const a = onBoat([-3.35, 1.91, 0]), b = [lure[0] - s2 * .2, lure[1] + c2 * .2, lure[2]], bar = .16 * (1 - ss(.77, .82, s)), N = 48, pt = [];
-      for (let i = 0; i <= N; i++) { const u = i / N, g = Math.sin(u * Math.PI) * bar; pt.push([mix(a[0], b[0], u) - g * Math.sin(t * .6 + u * 2) * .5 - g * .5, mix(a[1], b[1], u), mix(a[2], b[2], u) + g * .3]); }
+      const A = [ISCA[0] - .3, 1.6, ISCA[2]], b = [lure[0] - s2 * .2, lure[1] + c2 * .2, lure[2]], N = 48, pt = [];
+      for (let i = 0; i <= N; i++) { const u = i / N, g = Math.sin(u * Math.PI) * .1; pt.push([mix(A[0], b[0], u) - g * Math.sin(t * .6 + u * 2) * .5, mix(A[1], b[1], u), mix(A[2], b[2], u) + g * .3]); }
       for (let i = 0, o = 0; i < N; i++) for (const sd of [1, -1]) { const p1 = pt[i], p2 = pt[i + 1]; linha.d.set([...p1, sd, ...p2], o); o += 7; }
       gl.enable(gl.BLEND);
       use(P.linha);
@@ -414,63 +353,71 @@ in float vA,vB;in vec3 vW;out vec4 o;void main(){if(lente(vW)<0.)discard;vec2 q=
       gl.enable(gl.BLEND); gl.depthMask(false);
       gl.bindVertexArray(nada);
       use(P.ponto, { uBolha: -1, uFonte: pos });
-      gl.drawArrays(gl.POINTS, 0, 420);
-      const cruz = ss(.27, .33, s) * (1 - ss(.44, .60, s)), fis = ss(.765, .79, s) * (1 - ss(.90, 1, s));
-      if (cruz > .01) { set({ uBolha: cruz, uFonte: [pos[0], pos[1] + .6, pos[2] - 2.1] }); gl.drawArrays(gl.POINTS, 0, 150); }
-      if (fis > .01) { set({ uBolha: fis * .8, uFonte: [lure[0] + .3, lure[1] + 1.6, lure[2]] }); gl.drawArrays(gl.POINTS, 0, 70); }
+      gl.drawArrays(gl.POINTS, 0, 220);
+      const cruz = ss(.3, .9, s) * (1 - ss(3.5, 7, t)) * .9 + .1;
+      set({ uBolha: cruz, uFonte: [pos[0], pos[1] - .2, pos[2] - 3] });
+      gl.drawArrays(gl.POINTS, 0, cruz > .15 ? 150 : 24);
       gl.depthMask(true);
     }
   }
 
   /* ---------- Rolagem, tamanho e ritmo ---------- */
-  const hero = document.querySelector(".hero");
-  let alvo = 0, s = 0, t0 = 0, last = 0, raf = 0, slow = 0, cnt = 0, acc = 0;
-  function measure() {
-    const y = scrollY, vh = innerHeight, hh = hero ? Math.max(hero.offsetHeight - vh, 1) : 0, max = Math.max(document.documentElement.scrollHeight - vh, 1);
-    alvo = hero ? (y < hh ? y / hh : 1 + clamp((y - hh) / Math.max(max - hh, 1))) : 1.04 + .96 * clamp(y / max);
-  }
+  // A câmera desce sozinha até a linha d'água (desce) e a rolagem aprofunda um pouco (r)
+  const hero = canvas.parentElement;
+  let s = 0, r = 0, t0 = 0, last = 0, raf = 0, passo = 1000 / 60, amostra = [], visivel = true, hh = 1, desce = 0;
   function resize() {
     // O teto de 1,6 mantém o custo por quadro baixo em telas de celular; o texto é HTML e continua nítido
-    const area = canvas.clientWidth * canvas.clientHeight || 1, d = Math.min(devicePixelRatio || 1, 1.6, Math.sqrt(1.9e6 / area)) * q, w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
+    const area = canvas.clientWidth * canvas.clientHeight || 1, d = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1.1e6 / area)) * q, w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
     if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; }
-    measure();
+    hh = hero.offsetHeight || 1;
+  }
+  // Compara a mediana dos quadros com o ritmo da tela (60, 120, 144 Hz) e ajusta a resolução.
+  // A troca acontece antes de desenhar: mudar o tamanho depois deixaria um quadro preto.
+  function ajusta(ms) {
+    amostra.push(ms);
+    if (amostra.length < 24) return;
+    const o = amostra.sort((a, b) => a - b), med = o[12];
+    passo = Math.max(Math.min(passo, o[4]), 1000 / 75);
+    amostra = [];
+    if (med > passo * 1.22 && q > .4) { q = Math.max(.4, q * (med > passo * 1.8 ? .68 : .84)); resize(); }
   }
   function loop(now) {
     raf = requestAnimationFrame(loop);
-    const dt = Math.min((now - last) / 1000, .1);
+    const ms = now - last, dt = Math.min(ms / 1000, .05);
     last = now;
-    if (api.coberta) return;
+    // Com painel aberto a cena congela: a GPU fica livre para o vidro e as molas
+    if (document.body.classList.contains("locked")) { amostra = []; return; }
+    if (ms < 120) ajusta(ms);
     t0 += dt;
-    s += (alvo - s) * (1 - Math.exp(-dt * 7));
+    desce = Math.min(desce + dt / 3.2, 1);
+    s = ss(0, 1, desce);
+    r += (clamp(scrollY / hh) - r) * (1 - Math.exp(-dt * 9));
     mx += (tx - mx) * Math.min(dt * 3, 1); my += (ty - my) * Math.min(dt * 3, 1);
     ax += (lxp - ax) * Math.min(dt * 5, 1); ay += (lyp - ay) * Math.min(dt * 5, 1); lz += (lzAlvo - lz) * Math.min(dt * 2, 1);
-    render(s, t0);
-    // Se o aparelho não acompanha, reduz a resolução em passos
-    acc += dt; cnt++;
-    if (cnt === 45) { const ms = acc / cnt * 1000; slow = ms > 24 ? slow + 1 : 0; if (slow && q > .5) { q = Math.max(.5, q - .15); resize(); } acc = cnt = 0; }
+    render(s, t0, r);
   }
   function play(on) {
     cancelAnimationFrame(raf); raf = 0;
-    if (on && !still) { last = performance.now(); cnt = acc = 0; raf = requestAnimationFrame(loop); }
+    if (on && !still && visivel && !document.hidden) { last = performance.now(); amostra = []; raf = requestAnimationFrame(loop); }
   }
 
   const src = { tela: [TELA_V, TELA_F], malha: [MALHA_V, MALHA_F], peixe: [PEIXE_V, PEIXE_F], linha: [LINHA_V, LINHA_F], ponto: [PONTO_V, PONTO_F] };
-  const raw = Object.entries(src).map(([k, a]) => [k, prog(...a)]);
-  (async () => {
-    const [, , , , , , barco, isca, peixe] = await Promise.all([
+  const inicia = async () => {
+    const raw = Object.entries(src).map(([k, a]) => [k, prog(...a)]);
+    const [, , , , , , isca, peixe] = await Promise.all([
       texture(0, "ondas.webp"), texture(1, "ruido.webp"), texture(2, "peixe-cor.webp"), texture(3, "peixe-relevo.webp"),
-      home ? texture(4, "foto.webp") : null, home ? texture(5, "foto-mascara.webp") : null,
-      home ? mesh("barco.json", [3, 3, 3, 2]) : null, home ? mesh("isca.json", [3, 3, 3, 2]) : null, mesh("peixe.json", [3, 3, 4, 2]),
+      texture(4, "foto.webp"), texture(5, "foto-mascara.webp"),
+      mesh("isca.json", [3, 3, 3, 2]), mesh("peixe.json", [3, 3, 4, 2]),
     ]);
     raw.forEach(([k, p]) => (P[k] = ready(p)));
-    M = { barco, isca, peixe };
+    M = { isca, peixe };
     resize();
-    s = alvo;
+    if (still) { desce = s = 1; }
     render(s, 0);
     canvas.classList.add("on");
-    addEventListener("scroll", () => { measure(); if (still) { s = alvo; render(s, 0); } }, { passive: true });
-    new ResizeObserver(() => { resize(); if (still || !raf) render(s, t0); }).observe(canvas);
-    new ResizeObserver(measure).observe(document.body);
+    new ResizeObserver(() => { resize(); render(s, t0, r); }).observe(canvas);
+    // Fora da tela, zero trabalho: o resto da página rola sem a cena
+    new IntersectionObserver((es) => { visivel = es[es.length - 1].isIntersecting; play(visivel); }).observe(canvas);
     const luz = (e) => { lxp = e.clientX / innerWidth * 2 - 1; lyp = 1 - e.clientY / innerHeight * 2; lzAlvo = 1; };
     addEventListener("pointermove", luz, { passive: true });
     addEventListener("pointerdown", luz, { passive: true });
@@ -479,11 +426,11 @@ in float vA,vB;in vec3 vW;out vec4 o;void main(){if(lente(vW)<0.)discard;vec2 q=
     if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; }, { passive: true });
     document.addEventListener("visibilitychange", () => play(!document.hidden));
     play(true);
-  })().catch((e) => console.error(e));
+  };
+  const depois = () => (window.requestIdleCallback || setTimeout)(() => inicia().catch((e) => console.error(e)), { timeout: 1500 });
+  if (document.readyState === "complete") depois(); else addEventListener("load", depois, { once: true });
   canvas.addEventListener("webglcontextlost", () => { play(false); canvas.classList.remove("on"); });
 
-  // Para testes e para gerar a imagem de espera: congela e desenha um instante
-  const api = window.CENA = {
-    coberta: false, // efeitos.js liga quando a foto da escotilha tapa a tela toda
-    profundidade: () => fundo, quadro(ss_, t, w, h) { play(false); if (w) { W = canvas.width = w; H = canvas.height = h; } s = ss_; render(ss_, t); return canvas.toDataURL("image/png"); } };
+  // Para testes: congela e desenha um instante
+  window.CENA = { quadro(ss_, t, w, h) { play(false); if (w) { W = canvas.width = w; H = canvas.height = h; } s = ss_; render(ss_, t); return canvas.toDataURL("image/png"); } };
 })();

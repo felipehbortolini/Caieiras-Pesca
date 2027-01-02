@@ -3,61 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Caieiras Pesca · Equipamentos para quem vive a pesca</title>
-  <meta name="description" content="Loja de pesca da Grande Vitória/ES. Varas, molinetes, iscas, linhas, vestuário, facas, coolers e acessórios, selecionados por quem cresceu à beira d'água. Peça pelo WhatsApp.">
+  <title>Loja de pesca em Vitória/ES | Caieiras Pesca</title>
+  <meta name="description" content="Loja de pesca em São Pedro, Vitória/ES. Varas, molinetes e acessórios com foto e preço. Monte o pedido no site e envie pelo WhatsApp.">
   <meta name="theme-color" content="#0a2238">
-  <meta property="og:title" content="Caieiras Pesca · Equipamentos para quem vive a pesca">
+  <meta property="og:title" content="Loja de pesca em Vitória/ES | Caieiras Pesca">
   <meta property="og:description" content="Da vara ao molinete: o melhor da pesca esportiva com o carinho de filhos de pescador.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <!-- endereco:inicio --><!-- endereco:fim -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Caieiras Pesca", "telephone": "+5527996209785", "address": {"@type": "PostalAddress", "streetAddress": "Rua Felicidade Correa dos Santos, 910 - São Pedro", "addressLocality": "Vitória", "addressRegion": "ES", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -20.2801272, "longitude": -40.3344564}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "19:00"}]}</script>
   <link rel="icon" href="assets/marca/icone.png">
   <link rel="apple-touch-icon" href="assets/marca/icone.png">
   <link rel="preload" href="assets/fontes/londrina-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/cena/foto.webp?v=20270102" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20270102">
+  <link rel="preload" href="assets/cena/foto.webp?v=20270103" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css?v=20270103">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="home">
-  <img class="foto-base" src="assets/cena/foto.webp?v=20270102" alt="" width="1320" height="1995">
-  <canvas id="cena" aria-hidden="true"></canvas>
-
   <main id="conteudo">
-    <!-- Os trechos entre data-de e data-ate aparecem conforme o avanço da rolagem (0 a 1) -->
+    <!-- Abertura curta: a cena 3D só existe aqui e para quando sai da tela -->
     <section class="hero" id="topo">
-      <div class="hero-pin">
-        <div class="wrap beat beat-1" data-beat="-1 .2">
-          <h1 data-split>Sua próxima grande fisgada começa aqui.</h1>
-        </div>
-        <div class="wrap beat" data-beat=".48 .71">
-          <p>Da vara ao molinete, das iscas aos acessórios.</p>
-        </div>
-        <div class="wrap beat" data-beat=".79 .97">
-          <p>O melhor da pesca esportiva, com o carinho de quem cresceu à beira d'água.</p>
+      <img class="foto-base" src="assets/cena/foto.webp?v=20270103" alt="" width="1320" height="1995" fetchpriority="high">
+      <canvas id="cena" aria-hidden="true"></canvas>
+      <div class="wrap hero-copy">
+        <h1>Sua próxima grande fisgada começa aqui.</h1>
+        <p>Varas, molinetes e acessórios em São Pedro, Vitória/ES. <span class="largo">Monte o pedido aqui e feche no WhatsApp.</span></p>
+        <div class="hero-acts">
+          <a class="btn btn-yellow" href="#produtos"><span>Ver produtos<span class="largo"> e preços</span></span></a>
+          <a class="btn btn-ghost" data-whats="Olá! Vim pelo site e quero ajuda para escolher meu equipamento." href="https://wa.me/5527996209785" target="_blank" rel="noopener">Pedir ajuda</a>
         </div>
       </div>
     </section>
 
-    <section class="deck" id="categorias" aria-labelledby="cats-t">
-      <div class="deck-pin">
-        <h2 id="cats-t" class="wrap" data-split>Explore por categoria</h2>
-        <nav class="deck-track" id="deck" aria-label="Categorias"></nav>
+    <section class="catalog wrap" id="produtos" aria-labelledby="prod-t">
+      <h2 id="prod-t">Produtos</h2>
+      <!-- produtos:inicio (gerado por gerar_dados.py) -->
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filtrar"><i class="pilula"></i><button data-filter="todos" aria-pressed="true">Todos</button><button data-filter="varas" aria-pressed="false">Varas</button><button data-filter="molinetes" aria-pressed="false">Molinetes</button><button data-filter="acessorios-de-pesca" aria-pressed="false">Acessórios</button></div>
+        <label class="sort">Ordenar
+          <span><select id="cat-sort">
+            <option value="rel">Relevância</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="az">Nome (A a Z)</option>
+          </select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5 12 5.5l4 4M8 14.5l4 4 4-4"/></svg></span>
+        </label>
       </div>
-    </section>
-
-    <section class="offers" id="ofertas" hidden></section>
-
-    <section class="catalog" id="produtos" aria-label="Catálogo">
-      <div class="wrap" id="home-categories"></div>
-    </section>
-
-    <section class="port" id="sobre">
-      <div class="port-pin">
-        <div class="port-img"><img src="assets/marca/molinete-no-pier.webp" alt="Molinete prateado apoiado no píer, com o mar ao fundo" width="960" height="1280" loading="lazy"></div>
-        <div class="wrap port-copy">
-          <h2>Uma loja que nasceu na beira d'água</h2>
-          <p>A Caieiras Pesca foi criada por filhos de pescador. Mais do que vender equipamentos, a gente divulga e vive a pesca, e quer que cada cliente sinta esse pertencimento.</p>
-        </div>
+      <div class="grid" id="grade">
+        <article class="card" id="campbag" data-cat="acessorios-de-pesca" data-estoque="1" data-promo="1" data-preco="39.9">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/acessorios-de-pesca/campbag/campbag-1.webp" srcset="assets/produtos/acessorios-de-pesca/campbag/campbag-1-p.webp 480w, assets/produtos/acessorios-de-pesca/campbag/campbag-1.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="720" height="1280" alt="Campbag" loading="eager"><span class="card-tag">20% off</span></div>
+          <div class="passo" data-passo="campbag">
+            <button data-tira="campbag" aria-label="Tirar um Campbag do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="campbag" aria-label="Adicionar Campbag ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-campbag.html" data-open="campbag">Campbag</a></h3>
+            <div class="card-price">R$ 39,90 <s>R$ 49,90</s></div>
+            <p>Bolsa impermeavél</p>
+          </div>
+        </article>
+        <article class="card" id="alicate-pega-peixe-flutuante" data-cat="acessorios-de-pesca" data-estoque="1" data-promo="0" data-preco="39.9">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/acessorios-de-pesca/alicate-pega-peixe-flutuante/alicate-pega-peixe-flutuante-1.webp" srcset="assets/produtos/acessorios-de-pesca/alicate-pega-peixe-flutuante/alicate-pega-peixe-flutuante-1-p.webp 480w, assets/produtos/acessorios-de-pesca/alicate-pega-peixe-flutuante/alicate-pega-peixe-flutuante-1.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="720" height="1280" alt="Alicate Pega peixe flutuante" loading="eager"></div>
+          <div class="passo" data-passo="alicate-pega-peixe-flutuante">
+            <button data-tira="alicate-pega-peixe-flutuante" aria-label="Tirar um Alicate Pega peixe flutuante do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="alicate-pega-peixe-flutuante" aria-label="Adicionar Alicate Pega peixe flutuante ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-alicate-pega-peixe-flutuante.html" data-open="alicate-pega-peixe-flutuante">Alicate Pega peixe flutuante</a></h3>
+            <div class="card-price">R$ 39,90</div>
+            <p>Alicate para iscar peixes com capacidade de flutuação</p>
+          </div>
+        </article>
+        <article class="card" id="molinete-shimano" data-cat="molinetes" data-estoque="1" data-promo="0" data-preco="250.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/molinetes/molinete-shimano/molinete-shimano-1.webp" srcset="assets/produtos/molinetes/molinete-shimano/molinete-shimano-1-p.webp 480w, assets/produtos/molinetes/molinete-shimano/molinete-shimano-1.webp 960w" sizes="(max-width: 760px) 46vw, 320px" width="960" height="1280" alt="Molinete Shimano" loading="eager"></div>
+          <div class="passo" data-passo="molinete-shimano">
+            <button data-tira="molinete-shimano" aria-label="Tirar um Molinete Shimano do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="molinete-shimano" aria-label="Adicionar Molinete Shimano ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-molinete-shimano.html" data-open="molinete-shimano">Molinete Shimano</a></h3>
+            <div class="card-price">R$ 250,00</div>
+            <p>O mais rapido, parece o relampago marquinhos</p>
+          </div>
+        </article>
+        <article class="card" id="molinete-shimano-ii" data-cat="molinetes" data-estoque="1" data-promo="0" data-preco="310.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-1.webp" srcset="assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-1-p.webp 480w, assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-1.webp 1000w" sizes="(max-width: 760px) 46vw, 320px" width="1000" height="995" alt="Molinete Shimano II" loading="eager"></div>
+          <div class="passo" data-passo="molinete-shimano-ii">
+            <button data-tira="molinete-shimano-ii" aria-label="Tirar um Molinete Shimano II do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="molinete-shimano-ii" aria-label="Adicionar Molinete Shimano II ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-molinete-shimano-ii.html" data-open="molinete-shimano-ii">Molinete Shimano II</a></h3>
+            <div class="card-price">R$ 310,00</div>
+            <p>Se o I é o mais rapido o segundo é o Paul Walker</p>
+          </div>
+        </article>
+        <article class="card" id="albatroz-agata" data-cat="varas" data-estoque="1" data-promo="0" data-preco="180.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/varas/albatroz-agata/albatroz-agata-1.webp" srcset="assets/produtos/varas/albatroz-agata/albatroz-agata-1-p.webp 480w, assets/produtos/varas/albatroz-agata/albatroz-agata-1.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="720" height="1280" alt="Albatroz Agata" loading="lazy"></div>
+          <div class="passo" data-passo="albatroz-agata">
+            <button data-tira="albatroz-agata" aria-label="Tirar um Albatroz Agata do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="albatroz-agata" aria-label="Adicionar Albatroz Agata ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-albatroz-agata.html" data-open="albatroz-agata">Albatroz Agata</a></h3>
+            <div class="card-price">R$ 180,00</div>
+            <p>A vara mais bonita, até porque.. É Agata</p>
+          </div>
+        </article>
+        <article class="card" id="albatroz-viper" data-cat="varas" data-estoque="1" data-promo="0" data-preco="160.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/varas/albatroz-viper/albatroz-viper-1.webp" srcset="assets/produtos/varas/albatroz-viper/albatroz-viper-1-p.webp 480w, assets/produtos/varas/albatroz-viper/albatroz-viper-1.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="720" height="1280" alt="Albatroz Viper" loading="lazy"></div>
+          <div class="passo" data-passo="albatroz-viper">
+            <button data-tira="albatroz-viper" aria-label="Tirar um Albatroz Viper do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="albatroz-viper" aria-label="Adicionar Albatroz Viper ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-albatroz-viper.html" data-open="albatroz-viper">Albatroz Viper</a></h3>
+            <div class="card-price">R$ 160,00</div>
+            <p>Mais veloz e traiçoeira que uma jararaca</p>
+          </div>
+        </article>
+        <article class="card is-out" id="molinete-fx2500" data-cat="molinetes" data-estoque="0" data-promo="0" data-preco="198.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-1.webp" srcset="assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-1-p.webp 480w, assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-1.webp 1000w" sizes="(max-width: 760px) 46vw, 320px" width="1000" height="995" alt="Molinete FX2500" loading="lazy"><span class="card-tag out">Indisponível</span></div></div>
+          <div class="card-body">
+            <h3><a href="produto-molinete-fx2500.html" data-open="molinete-fx2500">Molinete FX2500</a></h3>
+            <div class="card-price">R$ 198,00</div>
+            <p>Se tem FX e 2500 no nome é pq é bom</p>
+          </div>
+        </article>
       </div>
+      <p class="none" id="nada" hidden>Nenhum produto com esse filtro.</p>
+      <!-- produtos:fim -->
     </section>
 
     <section class="wrap values" aria-label="Como a gente trabalha">
@@ -69,9 +144,17 @@
       </dl>
     </section>
 
+    <section class="wrap sobre" id="sobre">
+      <img src="assets/marca/molinete-no-pier.webp" alt="Molinete prateado apoiado no píer, com o mar ao fundo" width="960" height="1280" loading="lazy">
+      <div data-m>
+        <h2>Uma loja que nasceu na beira d'água</h2>
+        <p>A Caieiras Pesca foi criada por filhos de pescador. Mais do que vender equipamentos, a gente divulga e vive a pesca, e quer que cada cliente sinta esse pertencimento.</p>
+      </div>
+    </section>
+
     <section class="voices" id="depoimentos">
       <div class="wrap">
-        <h2 data-split>O que dizem nossos pescadores</h2>
+        <h2>O que dizem nossos pescadores</h2>
         <div class="stack">
           <figure>
             <blockquote>Comprei meu molinete e tirei dúvida no WhatsApp na hora. Atendimento de quem realmente pesca. Voltarei com certeza!</blockquote>
@@ -91,7 +174,7 @@
 
     <section class="place wrap" id="mapa">
       <div class="place-info">
-        <h2 data-split>Venha tomar um café e falar de pesca</h2>
+        <h2>Venha tomar um café e falar de pesca</h2>
         <address data-m>Rua Felicidade Correa dos Santos, 910<br>São Pedro, Vitória/ES</address>
         <p data-m>Segunda a sábado, das 8h às 19h<br>Domingo, até as 17h</p>
         <p data-m><a href="https://wa.me/5527996209785" target="_blank" rel="noopener">(27) 99620-9785</a></p>
@@ -101,11 +184,11 @@
     </section>
   </main>
 
-  <script src="js/icons.js?v=20270102"></script>
-  <script src="js/data.js?v=20270102"></script>
-  <script src="js/cart.js?v=20270102"></script>
-  <script src="js/ui.js?v=20270102"></script>
-  <script src="js/cena.js?v=20270102"></script>
-  <script src="js/efeitos.js?v=20270102"></script>
+  <script defer src="js/icons.js?v=20270103"></script>
+  <script defer src="js/data.js?v=20270103"></script>
+  <script defer src="js/cart.js?v=20270103"></script>
+  <script defer src="js/ui.js?v=20270103"></script>
+  <script defer src="js/cena.js?v=20270103"></script>
+  <script defer src="js/efeitos.js?v=20270103"></script>
 </body>
 </html>

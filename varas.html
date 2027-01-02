@@ -3,32 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Varas · Caieiras Pesca</title>
-  <meta name="description" content="Varas na Caieiras Pesca. Adicione ao carrinho e finalize seu pedido pelo WhatsApp.">
+  <title>Varas de pesca em Vitória/ES | Caieiras Pesca</title>
+  <meta name="description" content="Varas de pesca em Vitória/ES: Albatroz Agata, Albatroz Viper. Veja fotos e preços, monte o pedido e envie pelo WhatsApp.">
   <meta name="theme-color" content="#0a2238">
+  <meta property="og:title" content="Varas de pesca em Vitória/ES | Caieiras Pesca">
+  <meta property="og:description" content="Varas de pesca em Vitória/ES: Albatroz Agata, Albatroz Viper. Veja fotos e preços, monte o pedido e envie pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/marca/icone.png">
   <link rel="apple-touch-icon" href="assets/marca/icone.png">
   <link rel="preload" href="assets/fontes/londrina-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20270102">
+  <link rel="stylesheet" href="css/styles.css?v=20270103">
   <script>document.documentElement.classList.add("js")</script>
 </head>
-<body data-page="categoria" data-categoria="varas">
-  <canvas id="cena" aria-hidden="true"></canvas>
+<body data-page="categoria">
   <main id="conteudo">
-    <section class="cat-top" id="cat-top"></section>
-    <section class="catalog"><div class="wrap" id="category-content"></div></section>
+    <section class="cat-top wrap">
+      <nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a></nav>
+      <h1>Varas</h1>
+      <p>Ação rápida, média e pesada</p>
+    </section>
+    <section class="catalog wrap">
+      <div class="tools">
+        
+        <label class="sort">Ordenar
+          <span><select id="cat-sort">
+            <option value="rel">Relevância</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="az">Nome (A a Z)</option>
+          </select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5 12 5.5l4 4M8 14.5l4 4 4-4"/></svg></span>
+        </label>
+      </div>
+      <div class="grid" id="grade">
+        <article class="card" id="albatroz-agata" data-cat="varas" data-estoque="1" data-promo="0" data-preco="180.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/varas/albatroz-agata/albatroz-agata-1.webp" srcset="assets/produtos/varas/albatroz-agata/albatroz-agata-1-p.webp 480w, assets/produtos/varas/albatroz-agata/albatroz-agata-1.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="720" height="1280" alt="Albatroz Agata" loading="eager"></div>
+          <div class="passo" data-passo="albatroz-agata">
+            <button data-tira="albatroz-agata" aria-label="Tirar um Albatroz Agata do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="albatroz-agata" aria-label="Adicionar Albatroz Agata ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-albatroz-agata.html" data-open="albatroz-agata">Albatroz Agata</a></h3>
+            <div class="card-price">R$ 180,00</div>
+            <p>A vara mais bonita, até porque.. É Agata</p>
+          </div>
+        </article>
+        <article class="card" id="albatroz-viper" data-cat="varas" data-estoque="1" data-promo="0" data-preco="160.0">
+          <div class="card-foto"><div class="card-pic"><img src="assets/produtos/varas/albatroz-viper/albatroz-viper-1.webp" srcset="assets/produtos/varas/albatroz-viper/albatroz-viper-1-p.webp 480w, assets/produtos/varas/albatroz-viper/albatroz-viper-1.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="720" height="1280" alt="Albatroz Viper" loading="eager"></div>
+          <div class="passo" data-passo="albatroz-viper">
+            <button data-tira="albatroz-viper" aria-label="Tirar um Albatroz Viper do carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span aria-live="polite"></span>
+            <button data-add="albatroz-viper" aria-label="Adicionar Albatroz Viper ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div></div>
+          <div class="card-body">
+            <h3><a href="produto-albatroz-viper.html" data-open="albatroz-viper">Albatroz Viper</a></h3>
+            <div class="card-price">R$ 160,00</div>
+            <p>Mais veloz e traiçoeira que uma jararaca</p>
+          </div>
+        </article>
+      </div>
+      <p class="none" id="nada" hidden>Nenhum produto com esse filtro.</p>
+    </section>
     <section class="cats" aria-labelledby="cats-t">
       <div class="wrap">
-        <h2 id="cats-t" data-split>Outras categorias</h2>
-        <nav class="cats-list" id="cats-list" aria-label="Categorias"></nav>
+        <h2 id="cats-t">Outras categorias</h2>
+        <nav class="cats-list" aria-label="Categorias"><a href="molinetes.html">Molinetes<small>3</small></a> <a href="iscas.html" class="soon">Iscas<small>em breve</small></a> <a href="linhas.html" class="soon">Linhas<small>em breve</small></a> <a href="vestuario.html" class="soon">Vestuário<small>em breve</small></a> <a href="facas.html" class="soon">Facas<small>em breve</small></a> <a href="coolers.html" class="soon">Coolers<small>em breve</small></a> <a href="acessorios-de-pesca.html">Acessórios de Pesca<small>2</small></a></nav>
       </div>
     </section>
   </main>
-  <script src="js/icons.js?v=20270102"></script>
-  <script src="js/data.js?v=20270102"></script>
-  <script src="js/cart.js?v=20270102"></script>
-  <script src="js/ui.js?v=20270102"></script>
-  <script src="js/cena.js?v=20270102"></script>
-  <script src="js/efeitos.js?v=20270102"></script>
+  <script defer src="js/icons.js?v=20270103"></script>
+  <script defer src="js/data.js?v=20270103"></script>
+  <script defer src="js/cart.js?v=20270103"></script>
+  <script defer src="js/ui.js?v=20270103"></script>
+  <script defer src="js/efeitos.js?v=20270103"></script>
 </body>
 </html>

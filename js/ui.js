@@ -24,30 +24,20 @@
     instagram: "https://www.instagram.com/caieiraspesca/",
     facebook: "",
   };
+  const NOTAS = `<dl class="pm-note">
+    <div><dt>Retirada</dt><dd>${STORE.addressLine}, São Pedro. Segunda a sábado, das 8h às 19h.</dd></div>
+    <div><dt>Entrega</dt><dd>Valor e prazo combinados no WhatsApp, antes de você pagar.</dd></div>
+    <div><dt>Pagamento</dt><dd>Combinado no WhatsApp.</dd></div>
+  </dl>`;
   const WHATS = `https://wa.me/${STORE.phoneRaw}`;
-
-  const CAT_DESC = {
-    varas: "Ação rápida, média e pesada",
-    molinetes: "Molinetes e carretilhas",
-    iscas: "Artificiais e naturais",
-    linhas: "Multifilamento e nylon",
-    vestuario: "Camisas, bonés e proteção",
-    facas: "Corte e filetagem",
-    coolers: "Caixas térmicas",
-    "acessorios-de-pesca": "Tudo para sua pescaria",
-  };
 
   const byCat = (slug) => DATA.produtos.filter((p) => p.categoriaSlug === slug);
   const byId = (id) => DATA.produtos.find((p) => p.id === id);
   const photos = (p) => (p.imagens && p.imagens.length ? p.imagens : ["assets/marca/isotipo.webp"]);
-  const off = (p) => Math.round((1 - p.precoPromo / p.valor) * 100);
   const isOut = (p) => p.tag === "indisponivel";
-  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-
   /* ---------- Estrutura comum ---------- */
-  function catLinks(skip) {
+  function catLinks() {
     return DATA.categorias
-      .filter((c) => c.slug !== skip)
       .map((c) => {
         const n = byCat(c.slug).length;
         return `<a href="${c.slug}.html"${n ? "" : ' class="soon"'}>${esc(c.nome)}<small>${n || "em breve"}</small></a>`;
@@ -63,16 +53,18 @@
         <a class="top-logo" href="index.html" aria-label="Caieiras Pesca, página inicial">
           <img src="assets/marca/logo-horizontal-branco.webp" alt="" width="640" height="171">
         </a>
-        <nav class="top-links" aria-label="Principal">
+        <nav class="top-links vidro" aria-label="Principal"><i class="pilula"></i>
           <a href="index.html#produtos">Produtos</a>
           <a href="index.html#sobre">Quem somos</a>
           <a href="index.html#depoimentos">Depoimentos</a>
           <a href="index.html#mapa">Onde estamos</a>
         </nav>
         <div class="top-acts">
-          <button class="ic" data-search-open aria-label="Buscar produtos">${ICON("search")}</button>
-          <button class="ic" data-cart-open aria-label="Abrir carrinho">${ICON("cart")}<span class="cart-count"></span></button>
-          <button class="top-menu" data-menu-open aria-label="Abrir menu de categorias">${ICON("menu")}<span>Categorias</span></button>
+          <div class="grupo vidro">
+            <button class="ic" data-search-open aria-label="Buscar produtos" title="Buscar">${ICON("search")}</button>
+            <button class="ic" data-cart-open aria-label="Abrir carrinho" title="Carrinho">${ICON("cart")}<span class="cart-count"></span></button>
+          </div>
+          <button class="top-menu vidro tecla" aria-haspopup="dialog" data-menu-open aria-label="Abrir menu de categorias">${ICON("menu")}<span>Categorias</span></button>
         </div>
       </div>`;
     document.body.prepend(el);
@@ -114,11 +106,11 @@
   function buildPanels() {
     const el = document.createElement("div");
     el.innerHTML = `
-      <button class="cart-bar" id="cart-bar-text" data-cart-open></button>
+      <button class="cart-bar vidro tecla" id="cart-bar-text" data-cart-open></button>
       <div class="scrim" id="scrim"></div>
 
-      <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
-        <button class="ic" data-menu-close aria-label="Fechar menu">${ICON("close")}</button>
+      <aside class="sheet janela" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="sheet-top"><strong>Categorias</strong><button class="ic" data-menu-close aria-label="Fechar menu">${ICON("close")}</button></div>
         <nav class="big" aria-label="Categorias">${catLinks()}</nav>
         <nav class="more" aria-label="A loja">
           <a href="index.html">Início</a>
@@ -126,29 +118,29 @@
           <a href="index.html#depoimentos">Depoimentos</a>
           <a href="index.html#mapa">Onde estamos</a>
         </nav>
-        <a class="btn btn-yellow" href="${WHATS}" target="_blank" rel="noopener">${ICON("whatsapp")} Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="${WHATS}" target="_blank" rel="noopener">${ICON("whatsapp")} Falar no WhatsApp</a>
       </aside>
 
-      <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
+      <aside class="cart-drawer janela" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
         <div class="cart-top">
           <h2>Seu carrinho</h2>
+          <button class="btn btn-ghost" data-cart-clear>Limpar</button>
           <button class="ic" data-cart-close aria-label="Fechar carrinho">${ICON("close")}</button>
         </div>
         <div class="cart-items" id="cart-body"></div>
         <div class="cart-foot" id="cart-foot">
-          <textarea id="cart-obs" class="field" rows="2" aria-label="Observação do pedido" placeholder="Observação: cor, tamanho, retirada..."></textarea>
+          <div class="filters receber" role="group" aria-label="Como quer receber"><i class="pilula"></i><button data-receber="retirar" aria-pressed="true">Retirar na loja</button><button data-receber="entrega" aria-pressed="false">Combinar entrega</button></div>
+          <input class="field" id="cart-nome" type="text" aria-label="Seu nome (opcional)" placeholder="Seu nome (opcional)" autocomplete="name" maxlength="60">
+          <textarea id="cart-obs" class="field" rows="1" aria-label="Observação do pedido" placeholder="Observação: cor, tamanho..."></textarea>
           <div class="cart-sum"><span id="cart-total-count"></span><strong id="cart-total-value"></strong></div>
-          <button class="btn btn-yellow wide" data-checkout>${ICON("whatsapp")} Finalizar no WhatsApp</button>
-          <div class="cart-links">
-            <button data-cart-close>Continuar comprando</button>
-            <button data-cart-clear>Limpar carrinho</button>
-          </div>
+          <button class="btn btn-yellow wide" data-checkout>${ICON("whatsapp")} Enviar pedido no WhatsApp</button>
+          <p class="cart-nota">Você não paga nada agora. A loja confirma disponibilidade, pagamento e entrega na conversa.</p>
         </div>
       </aside>
 
       <div class="modal-wrap product" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-name">
         <div class="modal-bg" data-product-close></div>
-        <div class="pm-card">
+        <div class="pm-card janela">
           <button class="ic modal-close" data-product-close aria-label="Fechar">${ICON("close")}</button>
           <div class="pm-gallery">
             <div class="pm-main" id="pm-main"><img id="pm-img" alt=""></div>
@@ -164,37 +156,24 @@
             <p class="pm-desc" id="pm-desc"></p>
             <div class="pm-price" id="pm-price"></div>
             <div class="pm-actions" id="pm-actions"></div>
-            <p class="pm-note">Pagamento e entrega ou retirada combinados pelo WhatsApp.</p>
+            ${NOTAS}
             <div class="pm-related" id="pm-related"></div>
           </div>
         </div>
       </div>
 
-      <div class="modal-wrap ask" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-        <div class="modal-bg" data-checkout-close></div>
-        <div class="modal">
-          <button class="ic modal-close" data-checkout-close aria-label="Fechar">${ICON("close")}</button>
-          <h2 id="checkout-title">Quase lá!</h2>
-          <p>Seu pedido abre pronto no WhatsApp da loja.</p>
-          <div class="modal-summary" id="checkout-summary"></div>
-          <label for="checkout-name">Como podemos te chamar?</label>
-          <input class="field" id="checkout-name" type="text" placeholder="Ex.: João Pescador" autocomplete="name" maxlength="60" aria-describedby="checkout-error">
-          <div class="field-error" id="checkout-error" aria-live="assertive"></div>
-          <button class="btn btn-yellow wide" data-checkout-confirm>${ICON("whatsapp")} Enviar pedido</button>
-        </div>
-      </div>
-
       <div class="modal-wrap search" id="search-overlay" role="dialog" aria-modal="true" aria-label="Buscar produtos">
         <div class="modal-bg" data-search-close></div>
-        <div class="modal">
-          <button class="ic modal-close" data-search-close aria-label="Fechar">${ICON("close")}</button>
-          <h2>Buscar produtos</h2>
-          <input class="field" id="search-input" type="search" aria-label="Nome do produto" placeholder="Vara, molinete, alicate..." autocomplete="off">
+        <div class="modal janela">
+          <div class="search-campo">${ICON("search")}
+            <input class="field" id="search-input" type="text" inputmode="search" enterkeyhint="search" aria-label="Buscar produtos" placeholder="Buscar produtos" autocomplete="off">
+            <button class="ic modal-close" data-search-close aria-label="Fechar">${ICON("close")}</button>
+          </div>
           <div id="search-results" aria-live="polite"></div>
         </div>
       </div>
 
-      <div class="toast" id="toast" role="status"></div>`;
+      <div class="toast janela" id="toast" role="status"></div>`;
     while (el.firstChild) document.body.appendChild(el.firstChild);
   }
 
@@ -203,191 +182,43 @@
     return p.precoPromo ? `${brl(p.precoPromo)} <s>${brl(p.valor)}</s>` : brl(p.valor);
   }
 
-  function card(p) {
-    const tag = isOut(p)
-      ? `<span class="card-tag out">Indisponível</span>`
-      : p.precoPromo
-        ? `<span class="card-tag">${off(p)}% off</span>`
-        : p.tag === "promocao" ? `<span class="card-tag">Promoção</span>` : "";
-    return `<article class="card sk${isOut(p) ? " is-out" : ""}" id="${p.id}">
-      <div class="card-pic">
-        ${photos(p).map((src, i) => `<img${i ? "" : ' class="active"'} src="${esc(src)}" alt="" loading="lazy">`).join("")}
-        <span class="luz"></span>
-        ${tag}
-      </div>
-      <div class="card-body">
-        <h3><button data-open="${p.id}">${esc(p.nome)}</button></h3>
-        <p>${esc(p.descricao)}</p>
-        <div class="card-price">${priceHTML(p)}</div>
-        ${isOut(p) ? "" : `<button class="card-add" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)} ao carrinho">${ICON("plus")}</button>`}
-      </div>
-    </article>`;
-  }
-
-  function renderDeck() {
-    const host = $("#deck");
-    if (!host) return;
-    const cheias = DATA.categorias.filter((c) => byCat(c.slug).length);
-    const vazias = DATA.categorias.filter((c) => !byCat(c.slug).length);
-    host.innerHTML = cheias.map((c) => {
-      const ps = byCat(c.slug), fotos = ps.map((p) => photos(p)[0]);
-      const par = fotos.find((f) => f !== fotos[0]);
-      return `<a class="panel" href="${c.slug}.html">
-        <span class="panel-pic"><img src="${esc(fotos[0])}" alt="" loading="lazy"><span class="luz"></span></span>
-        ${par ? `<span class="panel-pic b"><img src="${esc(par)}" alt="" loading="lazy"></span>` : ""}
-        <strong>${esc(c.nome)}</strong>
-        <small>${plural(ps.length, "produto", "produtos")}</small>
-      </a>`;
-    }).join("") + (vazias.length ? `<div class="panel panel-soon">
-      <small>Em breve no site. Pergunte o que já tem na loja.</small>
-      ${vazias.map((c) => `<a href="${c.slug}.html">${esc(c.nome)}</a>`).join("")}
-    </div>` : "");
-  }
-
-  function renderHome() {
-    const host = $("#home-categories");
-    if (!host) return;
-
-    const promos = DATA.produtos.filter((p) => p.precoPromo && !isOut(p));
-    const offers = $("#ofertas");
-    offers.hidden = !promos.length;
-    offers.innerHTML = promos
-      .map((p) => `<article class="offer wrap">
-        <button class="offer-pic" data-open="${p.id}" aria-label="Ver ${esc(p.nome)}"><img src="${esc(photos(p)[0])}" alt="" loading="lazy"><span class="luz"></span></button>
-        <div class="offer-copy">
-          <span class="offer-off" data-m>Oferta: ${off(p)}% de desconto</span>
-          <h2 data-split>${esc(p.nome)}</h2>
-          <p data-m>${esc(p.descricao)}</p>
-          <div class="offer-price" data-m>${priceHTML(p)}</div>
-          <button class="btn btn-yellow" data-m data-add="${p.id}">Adicionar ao carrinho</button>
-        </div>
-      </article>`)
-      .join("");
-
-    host.innerHTML = DATA.categorias
-      .map((c) => ({ c, prods: byCat(c.slug) }))
-      .filter((x) => x.prods.length)
-      .map(({ c, prods }) => `<section class="shelf" aria-label="${esc(c.nome)}">
-        <div class="shelf-head">
-          <h2 data-split>${esc(c.nome)}</h2>
-          <p data-m>${CAT_DESC[c.slug] || ""}</p>
-          <a data-m href="${c.slug}.html">Ver categoria</a>
-        </div>
-        <div class="rail">
-          <div class="rail-track">${prods.map(card).join("")}</div>
-          <div class="rail-nav">
-            <button data-rail="-1" aria-label="Produtos anteriores">${ICON("chevronLeft")}</button>
-            <button data-rail="1" aria-label="Próximos produtos">${ICON("chevronRight")}</button>
-          </div>
-        </div>
-      </section>`)
-      .join("");
-
-    $$(".rail", host).forEach((rail) => {
-      const track = $(".rail-track", rail);
-      const [prev, next] = $$("[data-rail]", rail);
-      const update = () => {
-        const max = track.scrollWidth - track.clientWidth;
-        prev.disabled = track.scrollLeft <= 4;
-        next.disabled = track.scrollLeft >= max - 4;
-        $(".rail-nav", rail).hidden = max <= 8;
-      };
-      track.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      update();
-    });
-  }
-
-  function renderCategory() {
-    const host = $("#category-content");
-    if (!host) return;
-    const slug = document.body.dataset.categoria;
-    const nome = (DATA.categorias.find((c) => c.slug === slug) || { nome: "Categoria" }).nome;
-    const prods = byCat(slug);
-
-    $("#cat-top").innerHTML = `
-            <div class="wrap">
-        <a href="index.html">Início</a>
-        <h1 data-split>${esc(nome)}</h1>
-        <p>${CAT_DESC[slug] || ""}</p>
-      </div>`;
-
-    if (!prods.length) {
-      const msg = encodeURIComponent(`Olá! Estou procurando produtos da categoria ${nome}. O que vocês têm na loja?`);
-      host.innerHTML = `<div class="soon-box">
-        <h2>Em breve por aqui</h2>
-        <p>Ainda não cadastramos produtos em ${esc(nome)}. Fale com a gente no WhatsApp: talvez a loja já tenha o que você procura.</p>
-        <a class="btn btn-yellow" href="${WHATS}?text=${msg}" target="_blank" rel="noopener">${ICON("whatsapp")} Perguntar no WhatsApp</a>
-      </div>`;
-      return;
-    }
-
-    const filters = [["todos", "Todos", () => true], ["em-estoque", "Em estoque", (p) => !isOut(p)]];
-    if (prods.some((p) => p.precoPromo)) filters.push(["promocao", "Promoção", (p) => p.precoPromo]);
+  /* Os cards já vêm prontos no HTML (gerar_dados.py); aqui só se filtra e ordena */
+  function initGrade() {
+    const grade = $("#grade");
+    if (!grade) return;
+    const cards = $$(".card", grade), pr = (c) => +c.dataset.preco;
     const sorts = {
-      rel: null,
-      menor: (a, b) => priceOf(a) - priceOf(b),
-      maior: (a, b) => priceOf(b) - priceOf(a),
-      az: (a, b) => a.nome.localeCompare(b.nome, "pt"),
+      rel: (a, b) => cards.indexOf(a) - cards.indexOf(b),
+      menor: (a, b) => pr(a) - pr(b),
+      maior: (a, b) => pr(b) - pr(a),
+      az: (a, b) => byId(a.id).nome.localeCompare(byId(b.id).nome, "pt"),
     };
-    let filtro = "todos", ordem = "rel";
-
-    host.innerHTML = `
-      <div class="tools">
-        <div class="filters" role="group" aria-label="Filtrar">${filters
-          .map(([k, label]) => `<button data-filter="${k}" aria-pressed="${k === filtro}">${label}</button>`).join("")}</div>
-        <label class="sort">Ordenar por
-          <select id="cat-sort">
-            <option value="rel">Relevância</option>
-            <option value="menor">Menor preço</option>
-            <option value="maior">Maior preço</option>
-            <option value="az">Nome (A a Z)</option>
-          </select>
-        </label>
-      </div>
-      <div class="grid" id="cat-grid"></div>`;
-
-    const draw = () => {
-      const list = prods.filter(filters.find((f) => f[0] === filtro)[2]);
-      if (sorts[ordem]) list.sort(sorts[ordem]);
-      $("#cat-grid").innerHTML = list.length ? list.map(card).join("") : `<p class="none">Nenhum produto com esse filtro.</p>`;
-      watchCards();
-      window.EFEITOS?.watch($("#cat-grid"));
-    };
-    draw();
-    $("#cat-sort").addEventListener("change", (e) => { ordem = e.target.value; draw(); });
-    $(".filters").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-filter]");
-      if (!b) return;
-      filtro = b.dataset.filter;
-      $$(".filters button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      draw();
-    });
-  }
-
-  /* Troca automática de fotos: só cards visíveis, fora do hover e sem painel aberto */
-  const visible = new Set();
-  const cardIO = "IntersectionObserver" in window
-    ? new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))), { threshold: 0.4 })
-    : null;
-  function watchCards() {
-    if (!cardIO || REDUCE) return;
-    visible.clear();
-    cardIO.disconnect();
-    $$(".card").filter((c) => $$(".card-pic img", c).length > 1).forEach((c) => cardIO.observe(c));
-  }
-  function startRotation() {
-    if (REDUCE) return;
-    setInterval(() => {
-      if (document.hidden || document.body.classList.contains("locked")) return;
-      visible.forEach((c) => {
-        if (c.matches(":hover")) return;
-        const imgs = $$(".card-pic img", c);
-        const cur = imgs.findIndex((i) => i.classList.contains("active"));
-        imgs[cur].classList.remove("active");
-        imgs[(cur + 1) % imgs.length].classList.add("active");
+    const filtros = $(".tools .filters");
+    let filtro = "todos";
+    const aplica = () => {
+      let n = 0;
+      cards.forEach((c) => {
+        c.hidden = !(filtro === "todos" || (filtro === "em-estoque" ? c.dataset.estoque === "1" : filtro === "promocao" ? c.dataset.promo === "1" : c.dataset.cat === filtro));
+        n += !c.hidden;
       });
-    }, 6000);
+      grade.append(...cards.slice().sort(sorts[$("#cat-sort").value]));
+      $("#nada").hidden = n > 0;
+    };
+    // Cada card desliza para o novo lugar (onde não há View Transitions, troca direto)
+    const troca = () => {
+      const r = grade.getBoundingClientRect();
+      if (!document.startViewTransition || REDUCE || r.bottom < 0 || r.top > innerHeight) return aplica();
+      cards.forEach((c) => (c.style.viewTransitionName = "card-" + c.id));
+      document.startViewTransition(aplica).finished.finally(() => cards.forEach((c) => (c.style.viewTransitionName = "")));
+    };
+    $("#cat-sort").addEventListener("change", troca);
+    filtros?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (!b || b.dataset.filter === filtro) return;
+      filtro = b.dataset.filter;
+      $$("[data-filter]", filtros).forEach((x) => x.setAttribute("aria-pressed", x === b));
+      troca();
+    });
   }
 
   /* ---------- Pop-up de produto ---------- */
@@ -417,19 +248,20 @@
   function morph(from, to, change) {
     if (!document.startViewTransition || REDUCE || !from) return change();
     from.style.viewTransitionName = "foto";
+    document.documentElement.classList.add("vt"); // a janela entra pronta: quem anima é a transição
     const vt = document.startViewTransition(() => {
       from.style.viewTransitionName = "";
       change();
       const t = to();
       if (t) t.style.viewTransitionName = "foto";
     });
-    vt.finished.finally(() => { const t = to(); if (t) t.style.viewTransitionName = ""; });
+    vt.finished.finally(() => { document.documentElement.classList.remove("vt"); const t = to(); if (t) t.style.viewTransitionName = ""; });
   }
 
   let origem = null;
   function openProduct(id, t) {
-    const box = t && (t.closest(".card") || t.closest(".offer") || t);
-    origem = box && (box.querySelector("img.active") || box.querySelector("img"));
+    const box = t && (t.closest(".card") || t);
+    origem = box && box.querySelector("img");
     morph(origem, () => $("#pm-img"), () => showProduct(id));
   }
   function closeProduct() {
@@ -441,7 +273,7 @@
   function showProduct(id) {
     const p = byId(id);
     if (!p) return;
-    closePanel("#search-overlay");
+    $("#search-overlay").classList.remove("open"); // troca de painel, sem destravar a página no meio
     PM = { id, idx: 0, qty: 1 };
     $("#pm-cat").textContent = p.categoria;
     $("#pm-name").textContent = p.nome;
@@ -460,8 +292,12 @@
         </div>
         <button class="btn btn-yellow" data-pm-add="${p.id}">Adicionar ao carrinho</button>`;
     }
-    const rel = byCat(p.categoriaSlug).filter((x) => x.id !== p.id).slice(0, 3);
-    $("#pm-related").innerHTML = rel.length ? `<h3>Da mesma categoria</h3>${rel.map(row).join("")}` : "";
+    // Vara pede molinete e vice-versa; no resto, a mesma categoria
+    const PAR = { varas: "molinetes", molinetes: "varas" }, par = PAR[p.categoriaSlug];
+    const rel = byCat(par || p.categoriaSlug).filter((x) => x.id !== p.id && !isOut(x)).slice(0, 3);
+    const combina = encodeURIComponent(`Olá! Quero montar um conjunto com ${p.nome}. Qual ${par === "varas" ? "vara" : "molinete"} combina?`);
+    $("#pm-related").innerHTML = rel.length ? `<h3>${par ? "Monte seu conjunto" : "Leve também"}</h3>${rel.map(row).join("")}
+      ${par ? `<a class="btn btn-ghost wide" href="${WHATS}?text=${combina}" target="_blank" rel="noopener">${ICON("whatsapp")} Perguntar o que combina</a>` : ""}` : "";
     drawPhoto();
     openPanel("#product-modal");
     $(".pm-info").scrollTop = 0;
@@ -492,13 +328,19 @@
 
   /* ---------- Painéis: foco, rolagem e fundo ---------- */
   const PANELS = ".sheet.open, .cart-drawer.open, .modal-wrap.open";
-  let lastFocus = null;
+  let lastFocus = null, saindo = false;
   window.syncLock = function () {
     const open = $$(PANELS);
     const was = document.body.classList.contains("locked");
-    if (open.length && !was) lastFocus = document.activeElement;
+    if (open.length && !was) {
+      lastFocus = document.activeElement;
+      // O botão Voltar do celular fecha o painel em vez de sair da loja
+      history.pushState({ painel: 1 }, "");
+    }
+    if (!open.length && was && !saindo && history.state?.painel) history.back();
     document.body.classList.toggle("locked", open.length > 0);
     $("#scrim").classList.toggle("show", !!$(".sheet.open, .cart-drawer.open"));
+    $("#scrim").classList.toggle("leve", !!$(".sheet.open"));
     if (!open.length && was && lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
   };
   function openPanel(sel) {
@@ -510,7 +352,7 @@
   function closePanel(sel) { $(sel).classList.remove("open"); window.syncLock(); }
   // Fecha só o painel que está por cima
   function closeTop() {
-    for (const s of ["#checkout-modal", "#search-overlay", "#product-modal", "#cart-drawer", "#sheet"]) {
+    for (const s of ["#search-overlay", "#product-modal", "#cart-drawer", "#sheet"]) {
       if ($(s).classList.contains("open")) return s === "#product-modal" ? closeProduct() : closePanel(s);
     }
   }
@@ -528,27 +370,18 @@
   const ACTIONS = {
     add(t) {
       Cart.add(t.dataset.add, 1);
-      const de = t.closest(".card, .offer");
-      window.voar?.(de && (de.querySelector("img.active") || de.querySelector("img")));
-      if (!t.classList.contains("card-add")) return;
-      t.classList.add("added");
-      t.innerHTML = ICON("check");
-      setTimeout(() => { t.classList.remove("added"); t.innerHTML = ICON("plus"); }, 1200);
+      window.voar?.(t.closest(".card, .produto")?.querySelector("img"));
     },
+    tira: (t) => Cart.dec(t.dataset.tira),
     cartOpen: () => Cart.open(),
     cartClose: () => Cart.close(),
     cartClear: () => { if (Cart.count()) Cart.clear(); },
-    checkout: () => Cart.startCheckout(),
-    checkoutClose: () => Cart.closeCheckout(),
-    checkoutConfirm: () => Cart.confirmCheckout(),
+    checkout: () => Cart.checkout(),
+    receber(t) { Cart.setCliente("receber", t.dataset.receber); marcaReceber(); },
     menuOpen: () => openPanel("#sheet"),
     menuClose: () => closePanel("#sheet"),
     searchOpen() { runSearch($("#search-input").value); openPanel("#search-overlay"); $("#search-input").focus(); },
     searchClose: () => closePanel("#search-overlay"),
-    rail(t) {
-      const track = $(".rail-track", t.closest(".rail"));
-      track.scrollBy({ left: +t.dataset.rail * track.clientWidth * 0.8, behavior: REDUCE ? "auto" : "smooth" });
-    },
     open: (t) => openProduct(t.dataset.open, t),
     productClose: () => closeProduct(),
     pm(t) { PM.idx += +t.dataset.pm; drawPhoto(); },
@@ -561,23 +394,48 @@
     },
   };
 
+  function marcaReceber() {
+    const c = Cart.getCliente();
+    $$("[data-receber]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.receber === c.receber));
+  }
+
   function wire() {
     document.addEventListener("click", (e) => {
       for (let t = e.target; t && t !== document.body; t = t.parentElement) {
         const key = t.dataset && Object.keys(t.dataset).find((k) => ACTIONS[k]);
-        if (key) return ACTIONS[key](t);
+        if (key) {
+          if (t.tagName === "A") {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+            e.preventDefault();
+          }
+          return ACTIONS[key](t);
+        }
       }
-      if (e.target.closest(".sheet a")) closePanel("#sheet");
+      if (e.target.closest(".sheet a")) { saindo = true; closePanel("#sheet"); saindo = false; }
     });
     $("#scrim").addEventListener("click", closeTop);
     document.addEventListener("input", (e) => {
       if (e.target.id === "search-input") runSearch(e.target.value);
       else if (e.target.id === "cart-obs") Cart.setObs(e.target.value);
+      else if (e.target.id === "cart-nome") Cart.setCliente("nome", e.target.value);
     });
-    $("#checkout-name").addEventListener("keydown", (e) => { if (e.key === "Enter") Cart.confirmCheckout(); });
+    addEventListener("popstate", () => {
+      if (!document.body.classList.contains("locked")) return;
+      saindo = true;
+      $$(PANELS).forEach((el) => el.classList.remove("open"));
+      window.syncLock();
+      saindo = false;
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeTop();
       else if (e.key === "Tab") trapTab(e);
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); ACTIONS.searchOpen(); }
+      else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && $("#search-overlay").classList.contains("open")) {
+        const l = [$("#search-input"), ...$$("#search-results .found")], i = l.indexOf(document.activeElement);
+        e.preventDefault();
+        l[(i + (e.key === "ArrowDown" ? 1 : -1) + l.length) % l.length].focus();
+      }
+      else if (e.key === "Enter" && e.target.id === "search-input") $("#search-results .found")?.click();
       else if ($("#product-modal").classList.contains("open") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         PM.idx += e.key === "ArrowLeft" ? -1 : 1;
         drawPhoto();
@@ -621,17 +479,14 @@
 
   buildHeader();
   buildPanels();
-  const list = $("#cats-list");
-  if (list) list.innerHTML = catLinks(document.body.dataset.categoria);
-  renderDeck();
-  renderHome();
-  renderCategory();
+  $$("[data-whats]").forEach((a) => { a.href = `${WHATS}?text=${encodeURIComponent(a.dataset.whats)}`; a.insertAdjacentHTML("afterbegin", ICON("whatsapp")); });
+  initGrade();
   buildFooter();
   wire();
   initZoom();
+  $("#cart-nome").value = Cart.getCliente().nome;
+  marcaReceber();
   Cart.render();
-  watchCards();
-  startRotation();
   initMap();
   goToHash();
 })();

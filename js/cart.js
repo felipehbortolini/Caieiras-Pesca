@@ -22,8 +22,11 @@
   window.priceOf = priceOf;
 
   const OBS_KEY = "caieiras_obs_v1";
+  const CLIENTE_KEY = "caieiras_cliente_v1"; // só neste aparelho: nome e forma de receber
   let items = load();
   let obs = localStorage.getItem(OBS_KEY) || "";
+  let cliente = { nome: "", receber: "retirar" };
+  try { Object.assign(cliente, JSON.parse(localStorage.getItem(CLIENTE_KEY) || "{}")); } catch (e) { /* valor antigo ou inválido */ }
 
   function load() {
     try {
@@ -81,6 +84,8 @@
     },
     setObs(v) { obs = v; localStorage.setItem(OBS_KEY, obs); },
     getObs() { return obs; },
+    setCliente(k, v) { cliente[k] = v; localStorage.setItem(CLIENTE_KEY, JSON.stringify(cliente)); },
+    getCliente() { return { ...cliente }; },
 
     /* ---------- Drawer ---------- */
     open() {
@@ -109,7 +114,7 @@
     toast(msg, undo) {
       const t = document.getElementById("toast");
       if (!t) return;
-      t.innerHTML = ICON("check") + "<span>" + esc(msg) + "</span>";
+      t.innerHTML = '<img src="assets/marca/icone.png" alt=""><span>' + esc(msg) + "</span>";
       if (undo) {
         const b = document.createElement("button");
         b.textContent = "Desfazer";
@@ -122,7 +127,16 @@
     },
 
     /* ---------- Render ---------- */
+    // Contadores dos cards: abertos quando o produto está no carrinho
+    sync() {
+      document.querySelectorAll("[data-passo]").forEach((el) => {
+        const it = items.find((i) => i.id === el.dataset.passo);
+        el.classList.toggle("on", !!it);
+        if (it) el.querySelector("span").textContent = it.qty;
+      });
+    },
     render(justAdded) {
+      this.sync();
       const count = this.count();
       document.querySelectorAll(".cart-count").forEach((el) => {
         el.textContent = count;
@@ -130,7 +144,7 @@
       });
       document.body.classList.toggle("has-cart", count > 0);
       const bar = document.getElementById("cart-bar-text");
-      if (bar) bar.innerHTML = `<span>Ver carrinho (${count})</span><span>${brl(this.total())}</span>`;
+      if (bar && count) bar.innerHTML = `<span>${brl(this.total())}</span><b>Ver carrinho (${count})</b>`;
       const obsEl = document.getElementById("cart-obs");
       if (obsEl && document.activeElement !== obsEl) obsEl.value = obs;
       const body = document.getElementById("cart-body");
@@ -140,7 +154,7 @@
       if (!items.length) {
         body.innerHTML = `<div class="cart-empty"><strong>Seu carrinho está vazio</strong>
           <p>Adicione produtos para começar o pedido.</p>
-          <button class="btn btn-night" data-cart-close>Explorar produtos</button></div>`;
+          <button class="btn btn-ghost" data-cart-close>Explorar produtos</button></div>`;
         if (foot) foot.style.display = "none";
         return;
       }
@@ -173,85 +187,36 @@
       const tv = document.getElementById("cart-total-value");
       const tc = document.getElementById("cart-total-count");
       if (tv) tv.textContent = brl(total);
-      if (tc) tc.textContent = `${count} ${count === 1 ? "item" : "itens"}`;
+      if (tc) tc.textContent = `Produtos (${count} ${count === 1 ? "item" : "itens"}), sem entrega`;
     },
 
     /* ---------- Checkout ---------- */
-    startCheckout() {
-      if (!items.length) { this.open(); return; }
-      const sum = document.getElementById("checkout-summary");
-      if (sum) {
-        sum.innerHTML =
-          items
-            .map((it) => {
-              const p = byId[it.id];
-              return `<div class="ms-row"><span>${it.qty}× ${esc(p.nome)}</span><span>${brl(
-                priceOf(p) * it.qty
-              )}</span></div>`;
-            })
-            .join("") +
-          `<div class="ms-row t"><span>Total (${this.count()} ${
-            this.count() === 1 ? "item" : "itens"
-          })</span><span>${brl(this.total())}</span></div>`;
-      }
-      const err = document.getElementById("checkout-error");
-      if (err) err.textContent = "";
-      document.getElementById("checkout-modal")?.classList.add("open");
-      window.syncLock?.();
-      setTimeout(() => document.getElementById("checkout-name")?.focus(), 250);
-    },
-    closeCheckout() {
-      document.getElementById("checkout-modal")?.classList.remove("open");
-      window.syncLock?.();
-    },
-    confirmCheckout() {
-      const input = document.getElementById("checkout-name");
-      const err = document.getElementById("checkout-error");
-      const name = (input?.value || "").trim();
-      if (!name) {
-        if (err) err.textContent = "Por favor, informe seu nome para continuar.";
-        input?.focus();
-        return;
-      }
+    // Uma etapa só: o botão do carrinho já abre o WhatsApp com o pedido escrito
+    checkout() {
       if (!items.length) return;
       const a = document.createElement("a");
-      a.href = this.whatsappURL(name);
+      a.href = this.whatsappURL();
       a.target = "_blank";
       a.rel = "noopener";
       a.click();
-      this.closeCheckout();
       this.close();
     },
 
-    buildMessage(name) {
-      const lines = [];
-      lines.push(`Bem vindo ${name}, segue descritivo do seu pedido:`);
-      lines.push("");
+    buildMessage() {
+      const nome = cliente.nome.trim();
+      const lines = [`Olá! ${nome ? `Sou ${nome} e quero` : "Quero"} fazer este pedido pelo site:`, ""];
       items.forEach((it) => {
         const p = byId[it.id];
-        const promo = p.precoPromo ? " (promo)" : "";
-        lines.push(
-          `• ${p.nome}${promo} | ${it.qty} un. | ${brl(priceOf(p))} | ${brl(priceOf(p) * it.qty)}`
-        );
+        lines.push(`• ${it.qty} x ${p.nome}${p.precoPromo ? " (promoção)" : ""}: ${brl(priceOf(p) * it.qty)}`);
       });
-      lines.push("");
-      lines.push(
-        `Total do pedido: ${this.count()} ${
-          this.count() === 1 ? "item" : "itens"
-        } | ${brl(this.total())}`
-      );
-      if (obs && obs.trim()) {
-        lines.push("");
-        lines.push(`Observação: ${obs.trim()}`);
-      }
-      lines.push("");
-      lines.push(
-        "Aguarde que vamos finalizar sua compra e decidirmos qual será a forma de pagamento"
-      );
+      lines.push("", `Total dos produtos: ${brl(this.total())}`);
+      lines.push(`Recebimento: ${cliente.receber === "entrega" ? "combinar entrega" : "retirar na loja"}`);
+      if (obs.trim()) lines.push(`Observação: ${obs.trim()}`);
+      lines.push("", "Podem confirmar a disponibilidade e as formas de pagamento?");
       return lines.join("\n");
     },
-    whatsappURL(name) {
-      return `https://wa.me/${this.phone}?text=${encodeURIComponent(this.buildMessage(name))}`;
+    whatsappURL() {
+      return `https://wa.me/${this.phone}?text=${encodeURIComponent(this.buildMessage())}`;
     },
   };
 

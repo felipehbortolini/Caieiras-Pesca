@@ -6,9 +6,9 @@ Site-catálogo da Caieiras Pesca, loja de pesca da Grande Vitória/ES. HTML, CSS
 
 A loja vem primeiro: abertura curta com a foto da garça e o mar em 3D, e os produtos logo abaixo. Comandos no padrão do macOS (barra de vidro, menus que nascem do botão, respostas em mola).
 
-- `js/cena.js`: cena 3D da abertura (WebGL2, sem bibliotecas). Carrega depois da página, ajusta a resolução ao aparelho e para quando sai da tela. Sem WebGL2 ou com economia de dados, fica a foto.
+- `js/cena.js`: cena 3D da abertura (WebGL2, sem bibliotecas). O barco da logo pesca um peixe em ciclos de 8 segundos (`CICLO`), sem depender da rolagem. Carrega depois da página, ajusta a resolução ao aparelho e para quando sai da tela. Sem WebGL2 ou com economia de dados, fica a foto.
 - `js/efeitos.js`: brilho e inclinação pelo ponteiro, entrada das seções e skeleton das fotos. Nada roda durante a rolagem.
-- `assets/cena/`: foto, fundo, texturas e modelos 3D. O peixe é o BarramundiFish, dos exemplos glTF da Khronos (CC0). O ícone do WhatsApp vem do Simple Icons (CC0).
+- `assets/cena/`: foto, fundo, texturas e modelos 3D. O barco e o pescador foram modelados para a loja por `ferramentas/barco.py`. O peixe é o BarramundiFish, dos exemplos glTF da Khronos (CC0). O ícone do WhatsApp vem do Simple Icons (CC0).
 - Cores (dos logos): azul `#32699f`, laranja `#d37f27`, amarelo `#eec81d`, marrom `#503715`, mais os azuis de apoio em `css/styles.css`.
 - Letras: Londrina Solid (títulos) e Instrument Sans (texto), servidas do próprio site em `assets/fontes/`.
 

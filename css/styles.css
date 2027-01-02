@@ -106,15 +106,17 @@ body::before { content: ""; position: fixed; z-index: -2; inset: 0 0 auto; heigh
 .top-menu svg { width: 19px; height: 19px; }
 
 /* ---------- Abertura ---------- */
-.hero { position: relative; isolation: isolate; height: min(88vh, 900px); height: min(88svh, 900px); overflow: hidden; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); }
-.foto-base, #cena { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.hero { position: relative; isolation: isolate; height: min(88vh, 900px); height: min(88svh, 900px); overflow: hidden; }
+.foto-base, #cena { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); }
 .foto-base { object-fit: cover; object-position: 50% 100%; }
 #cena { opacity: 0; transition: opacity .9s; }
 #cena.on { opacity: 1; }
+.foto-base { transition: opacity .1s; }
+.viva .foto-base { opacity: 0; transition-delay: .9s; } /* senão ela aparece por baixo do esmaecer da cena */
 .hero-copy { position: relative; padding-top: calc(var(--header) + clamp(18px, 5svh, 56px)); }
 .hero-copy::before { content: ""; position: absolute; z-index: -1; inset: -10% 35% -30% -20%; background: radial-gradient(closest-side, rgb(7 24 48 / .58), transparent); }
 .hero h1 { max-width: 7.4em; font-size: clamp(3.1rem, min(6vw, 11.5vh), 6.4rem); line-height: .92; text-shadow: 0 2px 24px rgb(5 20 45 / .5); }
-.hero p { margin-top: 14px; font-size: 1.15rem; font-weight: 500; text-shadow: 0 1px 10px rgb(5 20 45 / .7); }
+.hero p { max-width: 25em; margin-top: 14px; font-size: 1.15rem; font-weight: 500; text-shadow: 0 1px 10px rgb(5 20 45 / .7); }
 .hero-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 /* sobre a foto, o secundário é vidro de verdade */
 .hero .btn-ghost { background: rgb(20 48 76 / .46); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
@@ -402,8 +404,9 @@ html.vt .pm-card, html.vt .modal-wrap, html.vt .modal-bg { transition: none !imp
   .toast { left: 12px; right: 12px; top: 10px; width: auto; transform: translate3d(0, -130px, 0); }
   .top-menu span { display: none; }
   .hero { height: 84vh; height: 84svh; }
-  .hero h1 { font-size: clamp(2.9rem, 14.4vw, 4.6rem); }
-  .hero-copy::before { inset: -10% -10% -20%; }
+  .hero h1 { font-size: clamp(2.7rem, 12.6vw, 4.6rem); }
+  .hero-copy::before { inset: -10% -10% 45%; }
+
   .largo { display: none; }
   .hero-acts { flex-wrap: nowrap; gap: 8px; } .hero-acts .btn { padding-inline: 17px; white-space: nowrap; }
   .sobre, .produto { grid-template-columns: minmax(0, 1fr); }
@@ -439,4 +442,10 @@ html.vt .pm-card, html.vt .modal-wrap, html.vt .modal-bg { transition: none !imp
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-m] { opacity: 1; translate: none; }
+}
+
+/* Em pé (celular e tablet): texto no alto, barco no meio, botões ao alcance do polegar */
+@media (max-width: 760px), (orientation: portrait) {
+  .hero-copy { display: flex; flex-direction: column; height: 100%; padding-bottom: 14px; }
+  .hero-acts { margin-top: auto; }
 }

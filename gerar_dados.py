@@ -164,7 +164,7 @@ def collect_images(folder: Path | None, cat_slug: str, prod_slug: str) -> list[d
 
 
 # Bump a cada deploy para forçar o navegador a baixar CSS/JS novos (anti-cache)
-ASSET_VER = "20270103"
+ASSET_VER = "20270104"
 WHATS = "https://wa.me/5527996209785"
 LOCAL = "Vitória/ES"
 

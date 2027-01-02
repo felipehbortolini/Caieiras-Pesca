@@ -113,6 +113,10 @@ body::before { content: ""; position: fixed; z-index: -2; inset: 0 0 auto; heigh
 #cena.on { opacity: 1; }
 .foto-base { transition: opacity .1s; }
 .viva .foto-base { opacity: 0; transition-delay: .9s; } /* senão ela aparece por baixo do esmaecer da cena */
+.fisgado { position: absolute; z-index: 1; top: 0; left: 0; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 15px; border-radius: 99px; background: rgb(10 34 56 / .82); box-shadow: var(--borda), 0 10px 26px rgb(3 12 22 / .4); color: #fff; font-size: .95rem; white-space: nowrap; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.fisgado.on { opacity: 1; visibility: visible; }
+.fisgado b { font-weight: 600; }
+.fisgado span { padding: 4px 11px; border-radius: 99px; background: var(--yellow); color: #14202c; font-weight: 700; }
 .hero-copy { position: relative; padding-top: calc(var(--header) + clamp(18px, 5svh, 56px)); }
 .hero-copy::before { content: ""; position: absolute; z-index: -1; inset: -10% 35% -30% -20%; background: radial-gradient(closest-side, rgb(7 24 48 / .58), transparent); }
 .hero h1 { max-width: 7.4em; font-size: clamp(3.1rem, min(6vw, 11.5vh), 6.4rem); line-height: .92; text-shadow: 0 2px 24px rgb(5 20 45 / .5); }

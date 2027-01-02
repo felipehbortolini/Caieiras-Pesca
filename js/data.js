@@ -47,7 +47,9 @@ window.CAIEIRAS_DATA = {
     "tag": "promocao",
     "imagens": [
       "assets/produtos/acessorios-de-pesca/campbag/campbag-1.webp"
-    ]
+    ],
+    "recorte": "assets/cena/recortes/campbag.webp",
+    "recorteAlto": 0.809
   },
   {
     "id": "alicate-pega-peixe-flutuante",
@@ -60,7 +62,9 @@ window.CAIEIRAS_DATA = {
     "tag": "em-estoque",
     "imagens": [
       "assets/produtos/acessorios-de-pesca/alicate-pega-peixe-flutuante/alicate-pega-peixe-flutuante-1.webp"
-    ]
+    ],
+    "recorte": "assets/cena/recortes/alicate-pega-peixe-flutuante.webp",
+    "recorteAlto": 0.975
   },
   {
     "id": "molinete-shimano",
@@ -74,7 +78,9 @@ window.CAIEIRAS_DATA = {
     "imagens": [
       "assets/produtos/molinetes/molinete-shimano/molinete-shimano-1.webp",
       "assets/produtos/molinetes/molinete-shimano/molinete-shimano-2.webp"
-    ]
+    ],
+    "recorte": "assets/cena/recortes/molinete-shimano.webp",
+    "recorteAlto": 0.975
   },
   {
     "id": "molinete-fx2500",

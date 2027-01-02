@@ -163,8 +163,17 @@ def collect_images(folder: Path | None, cat_slug: str, prod_slug: str) -> list[d
     return fotos
 
 
+def recorte(prod_slug: str) -> dict:
+    """Produto com recorte (ferramentas/recortar.py) aparece sendo fisgado na abertura."""
+    f = ROOT / "assets" / "cena" / "recortes" / f"{prod_slug}.webp"
+    if not f.exists():
+        return {}
+    alfa = Image.open(f).convert("RGBA").crop((0, 0, 512, 512)).getchannel("A").point(lambda v: 255 * (v > 127))
+    return {"recorte": f"assets/cena/recortes/{f.name}", "recorteAlto": round(alfa.getbbox()[3] / 512, 3)}
+
+
 # Bump a cada deploy para forçar o navegador a baixar CSS/JS novos (anti-cache)
-ASSET_VER = "20270104"
+ASSET_VER = "20270105"
 WHATS = "https://wa.me/5527996209785"
 LOCAL = "Vitória/ES"
 
@@ -492,6 +501,7 @@ def main() -> None:
                 "precoPromo": promo,
                 "tag": tag,
                 "imagens": [f["g"] for f in imgs],
+                **recorte(prod_slug),
                 "fotos": imgs,
             }
         )

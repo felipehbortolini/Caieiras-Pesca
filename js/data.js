@@ -46,8 +46,7 @@ window.CAIEIRAS_DATA = {
     "precoPromo": 39.9,
     "tag": "promocao",
     "imagens": [
-      "assets/produtos/acessorios-de-pesca/campbag/campbag-1.jpeg",
-      "assets/produtos/acessorios-de-pesca/campbag/campbag-2.jpeg"
+      "assets/produtos/acessorios-de-pesca/campbag/campbag-1.webp"
     ]
   },
   {
@@ -60,7 +59,7 @@ window.CAIEIRAS_DATA = {
     "precoPromo": null,
     "tag": "em-estoque",
     "imagens": [
-      "assets/produtos/acessorios-de-pesca/alicate-pega-peixe-flutuante/alicate-pega-peixe-flutuante-1.jpeg"
+      "assets/produtos/acessorios-de-pesca/alicate-pega-peixe-flutuante/alicate-pega-peixe-flutuante-1.webp"
     ]
   },
   {
@@ -73,8 +72,8 @@ window.CAIEIRAS_DATA = {
     "precoPromo": null,
     "tag": "em-estoque",
     "imagens": [
-      "assets/produtos/molinetes/molinete-shimano/molinete-shimano-1.jpeg",
-      "assets/produtos/molinetes/molinete-shimano/molinete-shimano-2.jpg"
+      "assets/produtos/molinetes/molinete-shimano/molinete-shimano-1.webp",
+      "assets/produtos/molinetes/molinete-shimano/molinete-shimano-2.webp"
     ]
   },
   {
@@ -87,9 +86,9 @@ window.CAIEIRAS_DATA = {
     "precoPromo": null,
     "tag": "indisponivel",
     "imagens": [
-      "assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-1.jpg",
-      "assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-2.jpeg",
-      "assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-3.jpg"
+      "assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-1.webp",
+      "assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-2.webp",
+      "assets/produtos/molinetes/molinete-fx2500/molinete-fx2500-3.webp"
     ]
   },
   {
@@ -102,10 +101,9 @@ window.CAIEIRAS_DATA = {
     "precoPromo": null,
     "tag": "em-estoque",
     "imagens": [
-      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-1.jpg",
-      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-2.jpeg",
-      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-3.jpg",
-      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-4.jpg"
+      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-1.webp",
+      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-2.webp",
+      "assets/produtos/molinetes/molinete-shimano-ii/molinete-shimano-ii-3.webp"
     ]
   },
   {
@@ -118,7 +116,7 @@ window.CAIEIRAS_DATA = {
     "precoPromo": null,
     "tag": "em-estoque",
     "imagens": [
-      "assets/produtos/varas/albatroz-agata/albatroz-agata-1.jpeg"
+      "assets/produtos/varas/albatroz-agata/albatroz-agata-1.webp"
     ]
   },
   {
@@ -131,8 +129,7 @@ window.CAIEIRAS_DATA = {
     "precoPromo": null,
     "tag": "em-estoque",
     "imagens": [
-      "assets/produtos/varas/albatroz-viper/albatroz-viper-1.jpg",
-      "assets/produtos/varas/albatroz-viper/albatroz-viper-2.jpg"
+      "assets/produtos/varas/albatroz-viper/albatroz-viper-1.webp"
     ]
   }
 ]

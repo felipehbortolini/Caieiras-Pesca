@@ -6,6 +6,8 @@ frontend:
         # Publica só os arquivos do site; planilha, fotos originais e gerador ficam de fora
         - mkdir -p dist
         - cp -r *.html assets css js vendor dist/
+        - cp robots.txt dist/
+        - if [ -f sitemap.xml ]; then cp sitemap.xml dist/; fi
   artifacts:
     baseDirectory: dist
     files:
